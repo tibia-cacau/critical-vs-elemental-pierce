@@ -42,3 +42,12 @@ testem.log
 .DS_Store
 Thumbs.db
 
+# Subprojects with their own git repositories
+/projects/weekly-tasks/
+/projects/alfa-vs-omega-strike/
+/projects/calculators/
+/projects/landing/
+/projects/loot-split/
+/projects/shell/
+/weekly-tasks-backend/
+

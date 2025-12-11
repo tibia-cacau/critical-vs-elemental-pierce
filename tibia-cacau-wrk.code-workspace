@@ -1,16 +1,57 @@
 {
 	"folders": [
 		{
+			"name": "📦 tibia-cacau (root) - GIT",
 			"path": "."
 		},
 		{
-			"name": "spring-petclinic",
+			"name": "⚡ shell - GIT",
+			"path": "projects/shell"
+		},
+		{
+			"name": "⚡ weekly-tasks",
+			"path": "projects/weekly-tasks"
+		},
+		{
+			"name": "⚡ alfa-vs-omega-strike",
+			"path": "projects/alfa-vs-omega-strike"
+		},
+		{
+			"name": "⚡ calculators",
+			"path": "projects/calculators"
+		},
+		{
+			"name": "⚡ landing",
+			"path": "projects/landing"
+		},
+		{
+			"name": "⚡ loot-split",
+			"path": "projects/loot-split"
+		},
+		{
+			"name": "⚡ exevo-pan",
+			"path": "exevo-pan-master"
+		},
+		{
+			"name": "☕ weekly-tasks-backend - GIT",
+			"path": "weekly-tasks-backend"
+		},
+		{
+			"name": "☕ spring-petclinic",
 			"path": "weekly-tasks-backend/spring-petclinic"
 		}
 	],
 	"settings": {
 		"java.configuration.updateBuildConfiguration": "automatic",
 		"java.compile.nullAnalysis.mode": "automatic",
-		"spring-boot.ls.problem.boot2.JAVA_CONSTRUCTOR_PARAMETER_INJECTION": "WARNING"
+		"spring-boot.ls.problem.boot2.JAVA_CONSTRUCTOR_PARAMETER_INJECTION": "WARNING",
+		"git.detectSubmodules": true,
+		"git.repositoryScanMaxDepth": 5,
+		"git.scanRepositories": [
+			"${workspaceFolder}/projects",
+			"${workspaceFolder}/weekly-tasks-backend"
+		],
+		"git.autoRepositoryDetection": true,
+		"scm.repositories.visible": 10
 	}
 }

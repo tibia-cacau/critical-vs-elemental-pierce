@@ -1,0 +1,157 @@
+@import "./variables";
+
+// Primary button
+.btn-primary {
+  padding: $spacing-lg $spacing-xl;
+  background: $tibia-gold;
+  color: $tibia-white;
+  border: none;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-md;
+  font-weight: bold;
+  cursor: pointer;
+  transition: $transition-fast;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover:not(:disabled) {
+    background: darken($tibia-gold, 10%);
+    transform: translateY(-2px);
+    box-shadow: $box-shadow;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    background: rgba(217, 164, 65, 0.4);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+// Secondary button
+.btn-secondary {
+  padding: $spacing-lg $spacing-xl;
+  background: transparent;
+  color: $tibia-brown-dark;
+  border: $border-gold;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-md;
+  font-weight: bold;
+  cursor: pointer;
+  transition: $transition-fast;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover:not(:disabled) {
+    background: $tibia-gold;
+    color: $tibia-white;
+    transform: translateY(-2px);
+    box-shadow: $box-shadow;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    border-color: rgba(217, 164, 65, 0.4);
+    color: rgba(75, 46, 5, 0.4);
+    cursor: not-allowed;
+  }
+}
+
+// Danger button
+.btn-danger {
+  padding: $spacing-lg $spacing-xl;
+  background: $tibia-red;
+  color: $tibia-white;
+  border: none;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-md;
+  font-weight: bold;
+  cursor: pointer;
+  transition: $transition-fast;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover:not(:disabled) {
+    background: darken($tibia-red, 10%);
+    transform: translateY(-2px);
+    box-shadow: $box-shadow;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    background: rgba(196, 30, 58, 0.4);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+// Icon button
+.btn-icon {
+  padding: $spacing-md;
+  background: transparent;
+  color: $tibia-brown-dark;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: $transition-fast;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+
+  &:hover:not(:disabled) {
+    background: rgba(217, 164, 65, 0.2);
+    color: $tibia-gold;
+  }
+
+  &:disabled {
+    color: rgba(75, 46, 5, 0.4);
+    cursor: not-allowed;
+  }
+}
+
+// Chip button (toggle)
+.chip {
+  cursor: pointer;
+  padding: $spacing-sm $spacing-lg;
+  border: $border-gold;
+  border-radius: $border-radius-pill;
+  background: $tibia-white;
+  color: $tibia-brown-dark;
+  transition: $transition-fast;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+  font-weight: 500;
+
+  input {
+    display: none;
+  }
+
+  &.active {
+    background: $tibia-gold;
+    color: $tibia-white;
+    font-weight: bold;
+  }
+
+  &:hover:not(.active) {
+    transform: translateY(-2px);
+    box-shadow: $box-shadow;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}

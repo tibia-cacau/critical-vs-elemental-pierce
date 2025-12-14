@@ -10,7 +10,9 @@
     "deploy": "ng build shell --base-href \"https://tibia-cacau.github.io/alfa-omega-strike/\" && npx angular-cli-ghpages --dir=dist/shell",
     "start:weekly": "ng serve weekly-tasks --port 4201",
     "build:weekly": "ng build weekly-tasks --configuration production",
-    "deploy:weekly": "ng build weekly-tasks --configuration production --base-href \"https://tibia-cacau.github.io/tibia-weekly-task/\" && npx angular-cli-ghpages --dir=dist/weekly-tasks --repo=https://github.com/tibia-cacau/tibia-weekly-task.git"
+    "deploy:weekly": "ng build weekly-tasks --configuration production --base-href \"https://tibia-cacau.github.io/tibia-weekly-task/\" && npx angular-cli-ghpages --dir=dist/weekly-tasks --repo=https://github.com/tibia-cacau/tibia-weekly-task.git",
+    "start:calculators": "ng serve calculators --port 4202",
+    "build:calculators": "ng build calculators --configuration production"
   },
   "private": true,
   "dependencies": {

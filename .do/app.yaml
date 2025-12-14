@@ -1,0 +1,14 @@
+name: tibia-calculators
+region: nyc
+
+static_sites:
+  - name: calculators
+    build_command: npm install && npm run build:calculators
+    output_dir: dist/calculators
+    routes:
+      - path: /
+    environment_slug: node-js
+    github:
+      branch: main
+      deploy_on_push: true
+      repo: SEU_USUARIO/SEU_REPOSITORIO

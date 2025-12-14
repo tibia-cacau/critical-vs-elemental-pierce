@@ -1,0 +1,118 @@
+// ============================================
+// Paleta de Cores Tibia Cacau
+// ============================================
+
+// Cores Principais
+$tibia-gold: #d9a441; // Amarelo Cacau - cor principal, vibrante e terrosa, transmite energia e nobreza
+$tibia-green: #3e5c3a; // Verde Musgo - tom secundário, natural e sereno, remete à floresta e aos monges
+$tibia-brown-dark: #4b2e05; // Marrom Cacau - base sólida e quente, dá profundidade e sensação de tradição
+$tibia-gold-light: #e8d7b1; // Bege Casca - cor neutra para fundos e áreas de leitura, mantém o equilíbrio visual
+$tibia-gray: #5e5e5e; // Cinza Rocha - para textos e elementos neutros, garantindo contraste e legibilidade
+
+// Cores Complementares
+$tibia-red: #c41e3a; // Vermelho Tibia - para avisos e alertas
+$tibia-white: #fff; // Branco puro - para contraste máximo
+
+// Additional colors
+$success-green: #4caf50;
+$error-red: #f44336;
+$gray-dark: #333;
+$gray-medium: #555;
+$gray-light: #e0e0e0;
+$gray-lighter: #666;
+$border-light: #ddd;
+$bg-gray-light: #f5f5f5;
+$bg-gray-lighter: #f9f9f9;
+$bg-white: #fff;
+$omega-red: #e63c2d;
+$omega-red-light: rgba(252, 232, 230, 0.95);
+$alfa-green-light: rgba(232, 240, 231, 0.95);
+$warning-yellow: #ff9900;
+$warning-yellow-bg: #fff9e6;
+$warning-yellow-dark: #cc7a00;
+$brown-dark-text: rgba(75, 46, 5, 0.6);
+$scrollbar-track: rgba(232, 215, 177, 0.1);
+$scrollbar-thumb: rgba(217, 164, 65, 0.5);
+$scrollbar-thumb-hover: rgba(217, 164, 65, 0.7);
+
+// Calculator specific colors
+$gold-hover: #b8862e;
+$gray-hover: #d0d0d0;
+$gray-item-hover: #f0f0f0;
+$error-light: #ff6b6b;
+$alfa-green-table: #e6ffe6;
+$alfa-green-table-hover: #d4f4d4;
+$alfa-green-dark: #528e4e;
+$omega-red-table: #ffe6e6;
+$omega-red-table-hover: #f4d4d4;
+$omega-red-dark: #8e2f2c;
+$scenarios-bg: #f0f9ff;
+$green-dark-hover: #2d4329;
+$verdict-green: #1a5c3a;
+$verdict-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+$purple-border: #9900ff;
+
+// Graph interpretation colors
+$graph-bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e8f0fe 100%);
+$warning-bg: #fff8e1;
+$warning-border: #ffc107;
+$warning-text: #f57c00;
+$warning-border-light: #ffe082;
+$warning-strong: #e65100;
+$success-text: #2e7d32;
+$success-border: #81c784;
+$info-bg: #e3f2fd;
+$info-border: #2196f3;
+$info-text: #1565c0;
+$neutral-text: #424242;
+$recommendation-bg: #e8f5e9;
+$recommendation-border: #4caf50;
+$recommendation-text: #2e7d32;
+
+// Background colors
+$bg-dark: rgba(0, 0, 0, 0.4);
+$bg-light: rgba(232, 215, 177, 0.95);
+$bg-green-light: rgba(62, 92, 58, 0.1);
+$bg-red-light: rgba(196, 30, 58, 0.1);
+$bg-gold-light: rgba(217, 164, 65, 0.15);
+$bg-gold-lighter: rgba(217, 164, 65, 0.08);
+$bg-gold-hover: rgba(217, 164, 65, 0.2);
+$bg-gold-medium: rgba(217, 164, 65, 0.3);
+$bg-beige-light: rgba(232, 215, 177, 0.1);
+$bg-beige-medium: rgba(232, 215, 177, 0.25);
+$bg-success-light: rgba(76, 175, 80, 0.2);
+$bg-error-light: rgba(244, 67, 54, 0.3);
+$bg-white-opaque: rgba(255, 255, 255, 0.95);
+
+// Borders
+$border-gold: 2px solid $tibia-gold;
+$border-radius: 8px;
+$border-radius-sm: 6px;
+$border-radius-pill: 20px;
+$border-gold-light: 1px solid rgba(217, 164, 65, 0.3);
+$border-gold-medium: 2px solid rgba(217, 164, 65, 0.5);
+$border-error-light: 1px solid rgba(244, 67, 54, 0.5);
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 6px;
+$spacing-md: 8px;
+$spacing-lg: 12px;
+$spacing-xl: 16px;
+$spacing-xxl: 20px;
+
+// Typography
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-md: 14px;
+$font-size-lg: 15px;
+$font-size-xl: 18px;
+$font-size-xxl: 22px;
+
+// Effects
+$text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+$box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+$backdrop-blur: blur(10px);
+
+// Transitions
+$transition-fast: all 0.2s;

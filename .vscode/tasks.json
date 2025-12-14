@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "⚡ Start Shell (port 4300)",
       "type": "npm",
       "script": "start",
       "isBackground": true,
@@ -11,16 +12,50 @@
         "pattern": "$tsc",
         "background": {
           "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "(.*?)"
-          },
-          "endsPattern": {
-            "regexp": "bundle generation complete"
-          }
+          "beginsPattern": ".*Compiling",
+          "endsPattern": ".*Compiled successfully.*|.*bundle generation complete.*"
         }
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": false,
+        "group": "dev-servers"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
       }
     },
     {
+      "label": "⚡ Start Weekly Tasks (port 4201)",
+      "type": "npm",
+      "script": "start:weekly",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*Compiling",
+          "endsPattern": ".*Compiled successfully.*|.*bundle generation complete.*"
+        }
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": false,
+        "group": "dev-servers"
+      }
+    },
+    {
+      "label": "🧪 Test Shell",
       "type": "npm",
       "script": "test",
       "isBackground": true,
@@ -29,13 +64,89 @@
         "pattern": "$tsc",
         "background": {
           "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "(.*?)"
-          },
-          "endsPattern": {
-            "regexp": "bundle generation complete"
-          }
+          "beginsPattern": ".*Compiling",
+          "endsPattern": ".*bundle generation complete.*"
         }
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": false
+      }
+    },
+    {
+      "label": "🏗️ Build Shell (production)",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": "$tsc",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    {
+      "label": "🏗️ Build Weekly Tasks (production)",
+      "type": "npm",
+      "script": "build:weekly",
+      "problemMatcher": "$tsc",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    {
+      "label": "🚀 Deploy Shell to GitHub Pages",
+      "type": "npm",
+      "script": "deploy",
+      "problemMatcher": "$tsc",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    {
+      "label": "🚀 Deploy Weekly Tasks to GitHub Pages",
+      "type": "npm",
+      "script": "deploy:weekly",
+      "problemMatcher": "$tsc",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
+    {
+      "label": "🚀 Start All Projects",
+      "dependsOn": [
+        "⚡ Start Shell (port 4300)",
+        "⚡ Start Weekly Tasks (port 4201)"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": false
       }
     }
   ]

@@ -1,0 +1,103 @@
+@import "./variables";
+
+// Input fields
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  padding: $spacing-md $spacing-lg;
+  border: $border-gold;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-md;
+  background: $tibia-white;
+  color: $tibia-brown-dark;
+  transition: $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $tibia-green;
+    box-shadow: 0 0 0 3px rgba(62, 92, 58, 0.1);
+  }
+
+  &:disabled {
+    background: rgba(232, 215, 177, 0.3);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &.error,
+  &.ng-invalid.ng-touched {
+    border-color: $tibia-red;
+    background: $bg-red-light;
+  }
+
+  &::placeholder {
+    color: rgba(75, 46, 5, 0.5);
+  }
+}
+
+input[type="number"] {
+  text-align: center;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    opacity: 1;
+  }
+}
+
+// Range slider
+input[type="range"] {
+  width: 100%;
+  height: 8px;
+  border-radius: $border-radius-sm;
+  background: $tibia-gold-light;
+  outline: none;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $tibia-gold;
+    cursor: pointer;
+    transition: $transition-fast;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  &::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $tibia-gold;
+    cursor: pointer;
+    border: none;
+    transition: $transition-fast;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}
+
+// Select dropdown
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234b2e05' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $spacing-lg center;
+  padding-right: $spacing-xxl * 2;
+}
+
+// Textarea
+textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}

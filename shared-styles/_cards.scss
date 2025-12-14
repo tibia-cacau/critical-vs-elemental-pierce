@@ -1,0 +1,88 @@
+@import "./variables";
+
+// Main container
+.tibia-container {
+  padding: 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: $bg-dark;
+  backdrop-filter: $backdrop-blur;
+  border-radius: $border-radius;
+  min-height: calc(100vh - 200px);
+}
+
+// Card/Section
+.tibia-card {
+  background: $bg-light;
+  border: $border-gold;
+  border-radius: $border-radius;
+  padding: $spacing-lg;
+
+  h2,
+  h3,
+  h4 {
+    color: $tibia-brown-dark;
+    margin-top: 0;
+  }
+
+  h2 {
+    font-size: $font-size-xxl;
+    text-align: center;
+    text-shadow: $text-shadow;
+    margin-bottom: $spacing-lg;
+  }
+
+  h3 {
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-md;
+    border-bottom: $border-gold;
+    padding-bottom: $spacing-sm;
+  }
+
+  p {
+    color: $tibia-gray;
+    line-height: 1.6;
+  }
+}
+
+// Info card (highlight)
+.info-card {
+  background: $bg-light;
+  border: $border-gold;
+  border-radius: $border-radius;
+  padding: $spacing-md $spacing-lg;
+  text-align: center;
+  color: $tibia-brown-dark;
+  font-size: $font-size-sm;
+  margin-bottom: $spacing-lg;
+
+  strong {
+    color: $tibia-gold;
+  }
+}
+
+// Dark card
+.dark-card {
+  background: $tibia-green;
+  color: $tibia-gold-light;
+  border-radius: $border-radius;
+  padding: $spacing-xl;
+  font-weight: bold;
+
+  &.centered {
+    text-align: center;
+  }
+}
+
+// Result chip
+.chip-result {
+  background: $tibia-green;
+  color: $tibia-gold-light;
+  padding: $spacing-md $spacing-xl;
+  border-radius: $border-radius-pill;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  white-space: nowrap;
+}

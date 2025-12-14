@@ -1,0 +1,213 @@
+@import "./variables";
+
+// Form group
+.form-group {
+  margin-bottom: $spacing-lg;
+
+  label {
+    display: block;
+    font-weight: bold;
+    color: $tibia-brown-dark;
+    margin-bottom: $spacing-sm;
+    font-size: $font-size-xs;
+  }
+
+  small {
+    display: block;
+    color: $tibia-gray;
+    font-size: 0.85em;
+    margin-top: $spacing-xs;
+  }
+
+  .error-text {
+    color: $tibia-red;
+  }
+
+  .success-text {
+    color: $tibia-green;
+  }
+}
+
+// Grid layouts
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-lg;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-lg;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Flex utilities
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-gap-sm {
+  gap: $spacing-sm;
+}
+
+.flex-gap-md {
+  gap: $spacing-md;
+}
+
+.flex-gap-lg {
+  gap: $spacing-lg;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+// Text utilities
+.text-center {
+  text-align: center;
+}
+
+.text-gold {
+  color: $tibia-gold;
+}
+
+.text-green {
+  color: $tibia-green;
+}
+
+.text-red {
+  color: $tibia-red;
+}
+
+.text-bold {
+  font-weight: bold;
+}
+
+.text-shadow {
+  text-shadow: $text-shadow;
+}
+
+// Spacing utilities
+.mb-sm {
+  margin-bottom: $spacing-sm;
+}
+
+.mb-md {
+  margin-bottom: $spacing-md;
+}
+
+.mb-lg {
+  margin-bottom: $spacing-lg;
+}
+
+.mt-sm {
+  margin-top: $spacing-sm;
+}
+
+.mt-md {
+  margin-top: $spacing-md;
+}
+
+.mt-lg {
+  margin-top: $spacing-lg;
+}
+
+// Icon with text
+.icon-text {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+// Coin icon
+.coin-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+// Info icon
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: $tibia-gold;
+  cursor: help;
+  transition: $transition-fast;
+  font-size: 16px;
+
+  &:hover {
+    color: $tibia-green;
+    transform: scale(1.1);
+  }
+}
+
+// Divider
+.divider {
+  border: none;
+  border-top: 1px solid $tibia-gold;
+  margin: $spacing-lg 0;
+}
+
+// Loading spinner
+.spinner {
+  border: 3px solid rgba(217, 164, 65, 0.3);
+  border-top: 3px solid $tibia-gold;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// Error state
+.error {
+  border-color: $tibia-red !important;
+  background: $bg-red-light !important;
+}
+
+.error-message {
+  color: $tibia-red;
+  font-size: $font-size-sm;
+  margin-top: $spacing-xs;
+  display: block;
+}

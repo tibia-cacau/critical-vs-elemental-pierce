@@ -1,0 +1,391 @@
+@use "@angular/material" as mat;
+@import "./variables";
+
+@include mat.core();
+
+// Definir paleta primária (Dourado Tibia)
+$tibia-primary-palette: (
+  50: #fef5e7,
+  100: #fce6c3,
+  200: #fad69b,
+  300: #f8c673,
+  400: #f6ba55,
+  500: $tibia-gold,
+  600: #c89339,
+  700: #b07f2f,
+  800: #996c26,
+  900: #724f16,
+  A100: #ffe5b3,
+  A200: #ffce80,
+  A400: #ffb74d,
+  A700: #ffa726,
+  contrast: (
+    50: $tibia-brown-dark,
+    100: $tibia-brown-dark,
+    200: $tibia-brown-dark,
+    300: $tibia-brown-dark,
+    400: $tibia-brown-dark,
+    500: $tibia-brown-dark,
+    600: $tibia-white,
+    700: $tibia-white,
+    800: $tibia-white,
+    900: $tibia-white,
+    A100: $tibia-brown-dark,
+    A200: $tibia-brown-dark,
+    A400: $tibia-brown-dark,
+    A700: $tibia-brown-dark,
+  ),
+);
+
+// Definir paleta de accent (Verde Tibia)
+$tibia-accent-palette: (
+  50: #e8f0e7,
+  100: #c5dac3,
+  200: #9fc19b,
+  300: #78a873,
+  400: #5b9555,
+  500: $tibia-green,
+  600: #385434,
+  700: #304a2c,
+  800: #284125,
+  900: #1b3018,
+  A100: #8cff8a,
+  A200: #5dff5a,
+  A400: #2eff29,
+  A700: #1eff10,
+  contrast: (
+    50: $tibia-brown-dark,
+    100: $tibia-brown-dark,
+    200: $tibia-brown-dark,
+    300: $tibia-white,
+    400: $tibia-white,
+    500: $tibia-white,
+    600: $tibia-white,
+    700: $tibia-white,
+    800: $tibia-white,
+    900: $tibia-white,
+    A100: $tibia-brown-dark,
+    A200: $tibia-brown-dark,
+    A400: $tibia-brown-dark,
+    A700: $tibia-brown-dark,
+  ),
+);
+
+// Definir paleta de warn (Vermelho Tibia)
+$tibia-warn-palette: (
+  50: #fce8e6,
+  100: #f8c5c0,
+  200: #f39e96,
+  300: #ee776c,
+  400: #ea594d,
+  500: $tibia-red,
+  600: #b31a2a,
+  700: #a01725,
+  800: #8e1320,
+  900: #6e0e16,
+  A100: $tibia-white,
+  A200: #ffd4d2,
+  A400: #ffa29f,
+  A700: #ff8985,
+  contrast: (
+    50: $tibia-brown-dark,
+    100: $tibia-brown-dark,
+    200: $tibia-brown-dark,
+    300: $tibia-brown-dark,
+    400: $tibia-white,
+    500: $tibia-white,
+    600: $tibia-white,
+    700: $tibia-white,
+    800: $tibia-white,
+    900: $tibia-white,
+    A100: $tibia-brown-dark,
+    A200: $tibia-brown-dark,
+    A400: $tibia-brown-dark,
+    A700: $tibia-brown-dark,
+  ),
+);
+
+// Criar paletas do Material
+$tibia-primary: mat.define-palette($tibia-primary-palette, 500);
+$tibia-accent: mat.define-palette($tibia-accent-palette, 500);
+$tibia-warn: mat.define-palette($tibia-warn-palette, 500);
+
+// Definir tema
+$tibia-theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $tibia-primary,
+      accent: $tibia-accent,
+      warn: $tibia-warn,
+    ),
+    typography: mat.define-typography-config(),
+    density: 0,
+  )
+);
+
+// Aplicar tema
+@include mat.all-component-themes($tibia-theme);
+
+// Customizações específicas do Material usando variáveis do projeto
+.mat-mdc-card {
+  background: $bg-light !important;
+  border: $border-gold !important;
+  box-shadow: $box-shadow !important;
+  border-radius: $border-radius !important;
+}
+
+.mat-mdc-card-header {
+  margin-bottom: 20px;
+
+  .mat-mdc-card-title {
+    color: $tibia-brown-dark !important;
+    font-weight: 600 !important;
+  }
+}
+
+.mat-mdc-table {
+  background: $bg-white !important;
+  border: 1px solid $tibia-gold !important;
+}
+
+.mat-mdc-header-row {
+  background: $tibia-green !important;
+
+  .mat-mdc-header-cell {
+    color: $tibia-gold-light !important;
+    font-weight: 600 !important;
+  }
+}
+
+.mat-mdc-row {
+  &:hover {
+    background: $bg-beige-light !important;
+  }
+
+  .mat-mdc-cell {
+    color: $tibia-brown-dark !important;
+  }
+}
+
+// Botões
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-flat-button {
+  border-radius: $border-radius !important;
+  font-weight: 600 !important;
+
+  &.mat-primary {
+    background-color: $tibia-gold !important;
+    color: $tibia-brown-dark !important;
+
+    &:hover {
+      background-color: darken($tibia-gold, 10%) !important;
+    }
+  }
+
+  &.mat-accent {
+    background-color: $tibia-green !important;
+    color: $tibia-white !important;
+
+    &:hover {
+      background-color: darken($tibia-green, 10%) !important;
+    }
+  }
+
+  &.mat-warn {
+    background-color: $error-red !important;
+    color: $tibia-white !important;
+
+    &:hover {
+      background-color: darken($error-red, 10%) !important;
+    }
+  }
+}
+
+// Inputs e form fields
+.mat-mdc-form-field {
+  .mat-mdc-text-field-wrapper {
+    background: $bg-white-opaque !important;
+  }
+
+  .mat-mdc-form-field-focus-overlay {
+    background-color: transparent !important;
+  }
+
+  &.mat-focused {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: $tibia-gold !important;
+    }
+  }
+
+  .mdc-text-field--filled {
+    background-color: $bg-white-opaque !important;
+  }
+
+  .mat-mdc-input-element {
+    color: $tibia-brown-dark !important;
+  }
+
+  .mat-mdc-form-field-label {
+    color: $tibia-brown-dark !important;
+  }
+}
+
+// Checkbox
+.mat-mdc-checkbox {
+  .mdc-checkbox__background {
+    border-color: $tibia-gold !important;
+  }
+
+  &.mat-mdc-checkbox-checked {
+    .mdc-checkbox__background {
+      background-color: $tibia-gold !important;
+      border-color: $tibia-gold !important;
+    }
+
+    .mdc-checkbox__checkmark {
+      color: $tibia-brown-dark !important;
+    }
+  }
+}
+
+// Select
+.mat-mdc-select {
+  .mat-mdc-select-value {
+    color: $tibia-brown-dark !important;
+  }
+
+  .mat-mdc-select-arrow {
+    color: $tibia-gold !important;
+  }
+}
+
+.mat-mdc-select-panel {
+  background: $bg-light !important;
+  border: $border-gold !important;
+
+  .mat-mdc-option {
+    color: $tibia-brown-dark !important;
+
+    &:hover {
+      background: $bg-gold-hover !important;
+    }
+
+    &.mat-mdc-option-active {
+      background: $bg-gold-light !important;
+    }
+
+    &.mdc-list-item--selected {
+      background: $bg-gold-medium !important;
+    }
+  }
+}
+
+// Tooltip
+.mat-mdc-tooltip {
+  background: $tibia-brown-dark !important;
+  color: $tibia-gold-light !important;
+  font-size: $font-size-sm !important;
+  border: 1px solid $tibia-gold !important;
+}
+
+// Dialog
+.mat-mdc-dialog-container {
+  background: $bg-light !important;
+  border: $border-gold !important;
+  border-radius: $border-radius !important;
+
+  .mat-mdc-dialog-title {
+    color: $tibia-brown-dark !important;
+    font-weight: 700 !important;
+    border-bottom: 2px solid $tibia-gold !important;
+    padding-bottom: 12px !important;
+  }
+
+  .mat-mdc-dialog-content {
+    color: $tibia-brown-dark !important;
+  }
+
+  .mat-mdc-dialog-actions {
+    border-top: 1px solid $tibia-gold !important;
+    padding-top: 16px !important;
+  }
+}
+
+// Snackbar
+.mat-mdc-snack-bar-container {
+  background: $tibia-brown-dark !important;
+  color: $tibia-gold-light !important;
+  border: 2px solid $tibia-gold !important;
+
+  .mdc-snackbar__label {
+    color: $tibia-gold-light !important;
+  }
+
+  .mat-mdc-button {
+    color: $tibia-gold !important;
+  }
+}
+
+// Progress bar
+.mat-mdc-progress-bar {
+  .mdc-linear-progress__bar-inner {
+    border-color: $tibia-gold !important;
+  }
+
+  .mdc-linear-progress__buffer-bar {
+    background-color: $bg-beige-light !important;
+  }
+}
+
+// Tabs
+.mat-mdc-tab-group {
+  .mat-mdc-tab-header {
+    background: $bg-light !important;
+    border-bottom: 2px solid $tibia-gold !important;
+  }
+
+  .mat-mdc-tab {
+    color: $tibia-brown-dark !important;
+
+    &.mdc-tab--active {
+      .mdc-tab__text-label {
+        color: $tibia-gold !important;
+      }
+    }
+  }
+
+  .mat-mdc-tab-body-content {
+    background: transparent !important;
+  }
+}
+
+// Slider
+.mat-mdc-slider {
+  .mdc-slider__track--active_fill {
+    border-color: $tibia-gold !important;
+  }
+
+  .mdc-slider__thumb-knob {
+    background-color: $tibia-gold !important;
+    border-color: $tibia-gold !important;
+  }
+}
+
+// Chips
+.mat-mdc-chip {
+  background-color: $bg-gold-light !important;
+  color: $tibia-brown-dark !important;
+  border: 1px solid $tibia-gold !important;
+
+  &.mat-mdc-chip-selected {
+    background-color: $tibia-gold !important;
+    color: $tibia-brown-dark !important;
+  }
+
+  .mat-mdc-chip-remove {
+    color: $tibia-brown-dark !important;
+  }
+}

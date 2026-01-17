@@ -1,0 +1,291 @@
+@import "../../../../../../shared-styles/variables";
+
+.monster-section {
+  background: $bg-light;
+  border: $border-gold;
+  border-radius: $border-radius;
+  margin-bottom: 20px;
+  overflow: hidden;
+
+  .mode-toggle {
+    display: flex;
+    gap: 0;
+    background: darken($bg-light, 5%);
+    padding: 10px;
+
+    .toggle-mode-btn {
+      flex: 1;
+      padding: 12px 20px;
+      background: transparent;
+      color: $gray-medium;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+      border-radius: 4px;
+
+      &:hover {
+        background: rgba($tibia-gold, 0.1);
+      }
+
+      &.active {
+        background: $tibia-green;
+        color: $tibia-gold-light;
+        border-color: darken($tibia-green, 10%);
+      }
+    }
+  }
+
+  .session-parser-section {
+    padding: 20px;
+
+    h3 {
+      color: $gray-dark;
+      margin-bottom: 15px;
+    }
+
+    .session-textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 15px;
+      background: $bg-white;
+      color: $gray-dark;
+      border: 2px solid $tibia-gold;
+      border-radius: 4px;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      resize: vertical;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+        border-color: $gold-hover;
+      }
+
+      &::placeholder {
+        color: $gray-medium;
+      }
+    }
+
+    .btn-parse-session {
+      width: 100%;
+      padding: 15px;
+      margin-top: 15px;
+      background: $tibia-gold;
+      color: $tibia-brown-dark;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+
+      &:hover:not(:disabled) {
+        background: $gold-hover;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .session-results {
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba($tibia-gold, 0.1);
+      border: 2px solid $tibia-gold;
+      border-radius: 4px;
+
+      h4 {
+        color: $gray-dark;
+        margin-top: 0;
+        margin-bottom: 15px;
+      }
+
+      .session-info {
+        margin-bottom: 20px;
+
+        p {
+          margin: 8px 0;
+          color: $gray-dark;
+          font-size: 14px;
+
+          strong {
+            color: $tibia-gold;
+          }
+        }
+      }
+
+      .killed-monsters-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 300px;
+        overflow-y: auto;
+
+        .killed-monster-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 10px;
+          background: $bg-white;
+          border-radius: 4px;
+          border: 1px solid $border-light;
+
+          .quantity {
+            font-weight: bold;
+            color: $tibia-gold;
+            min-width: 50px;
+          }
+
+          .name {
+            flex: 1;
+            color: $gray-dark;
+          }
+
+          .found-badge {
+            color: $success-green;
+            font-size: 18px;
+          }
+
+          .not-found-badge {
+            color: $error-red;
+            font-size: 12px;
+            padding: 2px 8px;
+            background: rgba($error-red, 0.1);
+            border-radius: 4px;
+          }
+
+          &.not-found {
+            opacity: 0.6;
+            background: rgba($bg-white, 0.5);
+          }
+        }
+      }
+    }
+  }
+
+  .toggle-btn {
+    width: 100%;
+    padding: 15px 20px;
+    background: $tibia-gold;
+    color: $tibia-brown-dark;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: $gold-hover;
+    }
+  }
+
+  .monster-selector-content {
+    padding: 20px;
+
+    .search-bar {
+      margin-bottom: 15px;
+
+      .monster-search {
+        width: 100%;
+        padding: 12px;
+        background: $bg-white;
+        color: $gray-dark;
+        border: 2px solid $tibia-gold;
+        border-radius: 4px;
+        font-size: $font-size-sm;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $gold-hover;
+        }
+      }
+
+      .search-hint {
+        display: block;
+        margin-top: 5px;
+        color: $error-red;
+        font-size: 12px;
+      }
+    }
+
+    .no-results {
+      padding: 20px;
+      text-align: center;
+      color: $gray-medium;
+      font-size: 14px;
+    }
+
+    .monster-list {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 2px solid $border-light;
+      border-radius: 4px;
+      margin-bottom: 15px;
+
+      .monster-item {
+        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        border-bottom: 1px solid $border-light;
+        color: $gray-dark;
+
+        &:hover {
+          background: $gray-item-hover;
+        }
+
+        &.selected {
+          background: $tibia-gold;
+          color: $tibia-brown-dark;
+
+          .monster-hp {
+            color: $tibia-brown-dark;
+          }
+        }
+
+        .monster-name {
+          font-weight: 600;
+        }
+
+        .monster-hp {
+          color: $gray-medium;
+          font-size: $font-size-xs;
+        }
+      }
+    }
+
+    .selected-monsters {
+      h4 {
+        color: $gray-dark;
+        margin-bottom: 10px;
+      }
+
+      .selected-monster-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        .monster-tag {
+          padding: 6px 12px;
+          background: $tibia-gold;
+          color: $tibia-brown-dark;
+          border-radius: 4px;
+          font-size: $font-size-xs;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+
+          &:hover {
+            background: darken($tibia-gold, 5%);
+          }
+        }
+      }
+    }
+  }
+}

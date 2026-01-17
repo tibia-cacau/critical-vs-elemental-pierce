@@ -1,0 +1,147 @@
+<div class="monster-section">
+  <div class="mode-toggle">
+    <button
+      class="toggle-mode-btn"
+      [class.active]="useSessionMode"
+      (click)="toggleSessionMode()"
+    >
+      📋 Parse de Sessão
+    </button>
+    <button
+      class="toggle-mode-btn"
+      [class.active]="!useSessionMode"
+      (click)="useSessionMode = false; useSessionModeChange.emit(false)"
+    >
+      🎯 Seleção Manual
+    </button>
+  </div>
+
+  <!-- Session Parser Mode -->
+  <div *ngIf="useSessionMode" class="session-parser-section">
+    <h3>📋 Cole o texto da sua sessão do Tibia:</h3>
+    <textarea
+      [(ngModel)]="sessionText"
+      (ngModelChange)="onSessionTextChange()"
+      placeholder="Session data: From 2023-09-13, 19:18:54 to 2023-09-13, 20:18:54&#10;Session: 01:00h&#10;Killed Monsters:&#10;  251x darklight striker&#10;  251x darklight matter&#10;  160x walking pillar&#10;  156x darklight source"
+      rows="10"
+      class="session-textarea"
+    ></textarea>
+
+    <button
+      class="btn-parse-session"
+      (click)="parseSession()"
+      [disabled]="isParsingSession || !sessionText.trim()"
+    >
+      <span *ngIf="!isParsingSession">🔍 Extrair Monstros</span>
+      <span *ngIf="isParsingSession">⏳ Processando...</span>
+    </button>
+
+    <!-- Session Results -->
+    <div *ngIf="sessionData" class="session-results">
+      <h4>📊 Resumo da Sessão:</h4>
+      <div class="session-info">
+        <p *ngIf="sessionData.sessionStart">
+          <strong>Início:</strong> {{ sessionData.sessionStart }}
+        </p>
+        <p *ngIf="sessionData.sessionEnd">
+          <strong>Fim:</strong> {{ sessionData.sessionEnd }}
+        </p>
+        <p *ngIf="sessionData.duration">
+          <strong>Duração:</strong> {{ sessionData.duration }}
+        </p>
+        <p><strong>Total de Kills:</strong> {{ getTotalKills() }}</p>
+        <p>
+          <strong>Monstros Encontrados:</strong>
+          {{ selectedMonsters.length }} de
+          {{ sessionData.killedMonsters.length }}
+        </p>
+      </div>
+
+      <h4>🎯 Monstros da Sessão:</h4>
+      <div class="killed-monsters-list">
+        <div
+          *ngFor="
+            let km of sessionData.killedMonsters;
+            trackBy: trackByKilledMonster
+          "
+          class="killed-monster-item"
+          [class.not-found]="!km.monster"
+        >
+          <span class="quantity">{{ km.quantity }}x</span>
+          <span class="name">{{ km.name }}</span>
+          <span *ngIf="!km.monster" class="not-found-badge"
+            >❌ Não encontrado</span
+          >
+          <span *ngIf="km.monster" class="found-badge">✅</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Selection Mode -->
+  <div *ngIf="!useSessionMode">
+    <button class="toggle-btn" (click)="toggleMonsterSelector()">
+      {{ showMonsterSelector ? "▼" : "▶" }} Selecionar Monstros ({{
+        selectedMonsters.length
+      }}
+      selecionados)
+    </button>
+
+    <div class="monster-selector-content" *ngIf="showMonsterSelector">
+      <div class="search-bar">
+        <input
+          type="text"
+          [(ngModel)]="monsterSearch"
+          (ngModelChange)="filterMonsters()"
+          placeholder="Digite pelo menos 3 letras para buscar..."
+          class="monster-search"
+        />
+        <small
+          *ngIf="searchTouched && monsterSearch.length < 3"
+          class="search-hint"
+        >
+          Por favor, digite pelo menos 3 caracteres.
+        </small>
+      </div>
+
+      <div
+        *ngIf="
+          searchTouched &&
+          monsterSearch.length >= 3 &&
+          filteredMonsters.length === 0
+        "
+        class="no-results"
+      >
+        Nenhum monstro encontrado.
+      </div>
+
+      <div
+        *ngIf="monsterSearch.length >= 3 && filteredMonsters.length > 0"
+        class="monster-list"
+      >
+        <div
+          *ngFor="let monster of filteredMonsters; trackBy: trackByMonsterId"
+          class="monster-item"
+          [class.selected]="isSelected(monster)"
+          (click)="toggleMonster(monster)"
+        >
+          <span class="monster-name">{{ monster.name }}</span>
+          <span class="monster-hp">HP: {{ monster.hitpoints }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="selectedMonsters.length > 0" class="selected-monsters">
+        <h4>Monstros Selecionados:</h4>
+        <div class="selected-monster-tags">
+          <span
+            *ngFor="let monster of selectedMonsters; trackBy: trackByMonsterId"
+            class="monster-tag"
+            (click)="removeMonster(monster)"
+          >
+            {{ monster.name }} ✖
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

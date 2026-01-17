@@ -1,0 +1,127 @@
+<div class="critical-section build-section">
+  <h3>🔥 Critical Build</h3>
+
+  <!-- Elemental Composition Subsection -->
+  <div class="elemental-composition-subsection">
+    <h4>
+      Composição Elemental
+      <span
+        class="total-badge"
+        [class.warning]="getCriticalTotalElementalPercent() !== 100"
+      >
+        Total: {{ getCriticalTotalElementalPercent() }}%
+      </span>
+    </h4>
+    <p class="hint">A soma deve ser 100%</p>
+
+    <div class="elements-grid-compact">
+      <div class="form-group-compact">
+        <label>⚔️ Physical %:</label>
+        <input
+          type="number"
+          [(ngModel)]="criticalPhysicalPercent"
+          (ngModelChange)="criticalPhysicalPercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>🔥 Fire %:</label>
+        <input
+          type="number"
+          [(ngModel)]="criticalFirePercent"
+          (ngModelChange)="criticalFirePercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>❄️ Ice %:</label>
+        <input
+          type="number"
+          [(ngModel)]="criticalIcePercent"
+          (ngModelChange)="criticalIcePercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>🌿 Earth %:</label>
+        <input
+          type="number"
+          [(ngModel)]="criticalEarthPercent"
+          (ngModelChange)="criticalEarthPercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>⚡ Energy %:</label>
+        <input
+          type="number"
+          [(ngModel)]="criticalEnergyPercent"
+          (ngModelChange)="criticalEnergyPercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>✨ Holy %:</label>
+        <input
+          type="number"
+          [(ngModel)]="criticalHolyPercent"
+          (ngModelChange)="criticalHolyPercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>💀 Death %:</label>
+        <input
+          type="number"
+          [(ngModel)]="criticalDeathPercent"
+          (ngModelChange)="criticalDeathPercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Critical Stats Subsection -->
+  <div class="critical-stats-subsection">
+    <h4>🎯 Stats de Critical</h4>
+
+    <div class="form-group">
+      <label for="baseCritChance">Chance crítica base (%):</label>
+      <input
+        type="number"
+        id="baseCritChance"
+        [(ngModel)]="baseCritChance"
+        (ngModelChange)="baseCritChanceChange.emit($event)"
+        min="5"
+        step="0.1"
+        placeholder="5.0"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="criticalDamage">Dano crítico (%):</label>
+      <input
+        type="number"
+        id="criticalDamage"
+        [(ngModel)]="criticalDamage"
+        (ngModelChange)="criticalDamageChange.emit($event)"
+        min="10"
+        step="1"
+        placeholder="10"
+      />
+    </div>
+  </div>
+</div>

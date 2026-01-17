@@ -1,0 +1,118 @@
+<div *ngIf="results" class="results-section">
+  <!-- Recommendation Section -->
+  <div class="recommendation-section">
+    <div
+      class="icon-frame"
+      [class.pierce]="results.recommendation.includes('Pierce')"
+      [class.critical]="results.recommendation.includes('Critical')"
+    >
+      <img
+        *ngIf="results.recommendation.includes('Pierce')"
+        src="assets/images/Proficiency_Type_Element_Pierce_Energy.gif"
+        alt="Pierce Icon"
+      />
+      <img
+        *ngIf="results.recommendation.includes('Critical')"
+        src="assets/images/crit_icon.png"
+        alt="Critical Icon"
+      />
+    </div>
+    <div class="recommendation-content">
+      <h3>🎯 Recomendação:</h3>
+      <p class="recommendation-text">{{ results.recommendation }}</p>
+    </div>
+  </div>
+
+  <!-- Details Section (Critical vs Pierce Build Results) -->
+  <div class="details-section">
+    <div class="result-card critical-card">
+      <h4>🔥 Critical Build</h4>
+      <div class="stats">
+        <p>
+          <strong>DPS Efetivo Médio:</strong>
+          {{ results.criticalBuildResult.effectiveDps.toFixed(2) }}
+        </p>
+        <p>
+          <strong>Aumento Médio:</strong>
+          {{
+            results.criticalBuildResult.averageIncreasePercentage.toFixed(2)
+          }}%
+        </p>
+        <p *ngIf="results.criticalBuildResult.adjustedCritChance !== undefined">
+          <strong>Chance Crítica Ajustada:</strong>
+          {{ results.criticalBuildResult.adjustedCritChance.toFixed(2) }}%
+        </p>
+      </div>
+    </div>
+
+    <div class="result-card pierce-card">
+      <h4>🗡️ Pierce Build</h4>
+      <div class="stats">
+        <p>
+          <strong>DPS Efetivo Médio:</strong>
+          {{ results.pierceBuildResult.effectiveDps.toFixed(2) }}
+        </p>
+        <p>
+          <strong>Aumento Médio:</strong>
+          {{ results.pierceBuildResult.averageIncreasePercentage.toFixed(2) }}%
+        </p>
+        <p *ngIf="results.pierceBuildResult.adjustedCritChance !== undefined">
+          <strong>Chance Crítica Ajustada:</strong>
+          {{ results.pierceBuildResult.adjustedCritChance.toFixed(2) }}%
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monster Results Table -->
+  <div class="monster-results">
+    <h4>📊 Comparação por Monstro:</h4>
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th>Monstro</th>
+          <th *ngIf="useSessionMode">Kills</th>
+          <th *ngIf="useSessionMode">Peso</th>
+          <th>Critical DPS</th>
+          <th>Pierce DPS</th>
+          <th>Diferença</th>
+          <th>Melhor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="
+            let comparison of results.monsterComparisons;
+            trackBy: trackByMonsterId
+          "
+        >
+          <td>{{ comparison.monsterName }}</td>
+          <td *ngIf="useSessionMode" class="quantity-cell">
+            {{ comparison.quantity }}
+          </td>
+          <td *ngIf="useSessionMode" class="weight-cell">
+            {{ comparison.weightedContribution?.toFixed(1) }}%
+          </td>
+          <td>{{ comparison.criticalBuildDamage.toFixed(2) }}</td>
+          <td>{{ comparison.pierceBuildDamage.toFixed(2) }}</td>
+          <td>{{ comparison.damagePercentageDifference.toFixed(2) }}%</td>
+          <td>
+            <span
+              class="winner-badge"
+              [class.critical]="comparison.betterBuild === 'CRITICAL'"
+              [class.pierce]="comparison.betterBuild === 'PIERCE'"
+            >
+              {{
+                comparison.betterBuild === "CRITICAL"
+                  ? "Critical"
+                  : comparison.betterBuild === "PIERCE"
+                    ? "Pierce"
+                    : "Empate"
+              }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,126 @@
+@import "../../../../../../shared-styles/variables";
+
+.critical-section {
+  background: $bg-light;
+  border: 2px solid $error-light;
+  border-radius: $border-radius;
+  padding: 20px;
+  height: 100%;
+
+  h3 {
+    color: $tibia-brown-dark;
+    margin-bottom: 15px;
+    margin-top: 0;
+  }
+
+  h4 {
+    color: darken($tibia-brown-dark, 10%);
+    margin-bottom: 12px;
+    margin-top: 15px;
+    font-size: 1.1em;
+
+    &:first-of-type {
+      margin-top: 0;
+    }
+  }
+
+  .elemental-composition-subsection {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba($tibia-gold, 0.3);
+
+    .total-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      background: $tibia-gold;
+      color: $bg-dark;
+      border-radius: 15px;
+      font-size: 0.85em;
+      font-weight: bold;
+
+      &.warning {
+        background: $error-red;
+        color: white;
+      }
+    }
+
+    .hint {
+      color: $gray-medium;
+      font-size: 0.85em;
+      margin: -5px 0 10px 0;
+    }
+
+    .elements-grid-compact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group-compact {
+      margin-bottom: 0;
+
+      label {
+        display: block;
+        color: $tibia-brown-dark;
+        margin-bottom: 3px;
+        font-weight: 600;
+        font-size: 0.9em;
+      }
+
+      input {
+        width: 100%;
+        padding: 8px;
+        background: $bg-white;
+        color: $gray-dark;
+        border: 2px solid $tibia-gold;
+        border-radius: 4px;
+        font-size: 14px;
+        box-sizing: border-box;
+
+        &:focus {
+          outline: none;
+          border-color: $gold-hover;
+        }
+
+        &::placeholder {
+          color: $gray-medium;
+        }
+      }
+    }
+  }
+
+  .critical-stats-subsection {
+    .form-group {
+      margin-bottom: 15px;
+
+      label {
+        display: block;
+        color: $tibia-brown-dark;
+        margin-bottom: 5px;
+        font-weight: bold;
+        font-size: $font-size-md;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        background: $bg-white;
+        color: $gray-dark;
+        border: 2px solid $tibia-gold;
+        border-radius: 4px;
+        font-size: 16px;
+        box-sizing: border-box;
+        transition: border-color 0.2s ease;
+
+        &:focus {
+          outline: none;
+          border-color: $gold-hover;
+        }
+
+        &::placeholder {
+          color: $gray-medium;
+        }
+      }
+    }
+  }
+}

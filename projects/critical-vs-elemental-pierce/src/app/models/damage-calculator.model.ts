@@ -18,6 +18,7 @@ export interface MonsterResistance {
 }
 
 export interface CriticalBuildRequest {
+  elementalComposition?: { [key: string]: number };
   baseCritChance: number;
   criticalDamage: number;
   legsTier: number;
@@ -26,13 +27,18 @@ export interface CriticalBuildRequest {
 }
 
 export interface PierceBuildRequest {
+  elementalComposition?: { [key: string]: number };
   elementalPierce: { [key: string]: number };
   armorPenetration: number;
+  criticalChance?: number; // Chance de critical na build híbrida
+  criticalDamage?: number; // Dano critical na build híbrida
+  legsTier?: number; // Tier da legs (afeta crit chance)
+  bootsTier?: number; // Tier da bota (amplifica legs)
+  hitsPerHour?: number; // Hits por hora para cálculo de avatars
 }
 
 export interface DamageComparisonRequest {
   baseDamage: number;
-  elementalComposition: { [key: string]: number };
   criticalBuild: CriticalBuildRequest;
   pierceBuild: PierceBuildRequest;
   monsterIds: number[];
@@ -52,6 +58,8 @@ export interface MonsterComparisonDto {
   pierceBuildDamage: number;
   betterBuild: 'CRITICAL' | 'PIERCE' | 'EQUAL';
   damagePercentageDifference: number;
+  quantity?: number; // Quantidade de kills deste monstro
+  weightedContribution?: number; // % de contribuição no resultado final
 }
 
 export interface DamageComparisonResponse {

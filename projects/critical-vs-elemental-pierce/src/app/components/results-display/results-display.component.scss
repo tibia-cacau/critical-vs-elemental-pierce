@@ -1,0 +1,244 @@
+@import "../../../../../../shared-styles/variables";
+
+.results-section {
+  margin-top: 30px;
+
+  .recommendation-section {
+    padding: 20px;
+    border-radius: $border-radius;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 3px solid;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: $tibia-white;
+    border-color: $tibia-gold;
+
+    .icon-frame {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+
+      &.pierce::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 76px;
+        height: 76px;
+        background: url("/assets/images/Proficiency_Border.gif") center/contain
+          no-repeat;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      &.critical {
+        width: 80px;
+        height: 80px;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        position: relative;
+        z-index: 1;
+      }
+    }
+
+    .recommendation-content {
+      flex: 1;
+      text-align: left;
+
+      h3 {
+        margin: 0 0 10px 0;
+        color: $tibia-brown-dark;
+      }
+
+      .recommendation-text {
+        font-size: 18px;
+        font-weight: bold;
+        margin: 0;
+        color: $tibia-brown-dark;
+      }
+    }
+  }
+
+  .details-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+
+    .result-card {
+      background: $bg-light;
+      border: 2px solid;
+      border-radius: $border-radius;
+      padding: 20px;
+
+      &.critical-card {
+        border-color: $error-light;
+      }
+
+      &.pierce-card {
+        border-color: #4ecdc4;
+      }
+
+      h4 {
+        margin: 0 0 15px 0;
+        color: $tibia-brown-dark;
+      }
+
+      .stats {
+        p {
+          margin: 8px 0;
+          color: $gray-dark;
+
+          strong {
+            color: $tibia-brown-dark;
+          }
+        }
+      }
+    }
+  }
+
+  .monster-results {
+    background: $bg-light;
+    border: $border-gold;
+    border-radius: $border-radius;
+    padding: 20px;
+
+    h4 {
+      margin: 0 0 15px 0;
+      color: $tibia-brown-dark;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid $border-light;
+      border-radius: $border-radius;
+      overflow: hidden;
+
+      thead {
+        tr {
+          background: darken($tibia-green, 5%);
+        }
+
+        th {
+          color: $tibia-gold-light;
+          padding: 14px 16px;
+          text-align: left;
+          font-weight: 700;
+          font-size: $font-size-md;
+          border-bottom: 2px solid darken($tibia-green, 15%);
+          white-space: nowrap;
+
+          &:first-child {
+            border-top-left-radius: $border-radius;
+          }
+
+          &:last-child {
+            border-top-right-radius: $border-radius;
+            text-align: right;
+          }
+        }
+      }
+
+      tbody {
+        tr {
+          background: $bg-white;
+
+          &:nth-child(even) {
+            background: $bg-gray-lighter;
+          }
+
+          &:hover {
+            background: rgba($tibia-gold, 0.08);
+          }
+
+          &:last-child td {
+            border-bottom: none;
+
+            &:first-child {
+              border-bottom-left-radius: $border-radius;
+            }
+
+            &:last-child {
+              border-bottom-right-radius: $border-radius;
+            }
+          }
+
+          td {
+            padding: 12px 16px;
+            color: $gray-dark;
+            border-bottom: 1px solid $border-light;
+            font-size: $font-size-md;
+
+            &.quantity-cell {
+              text-align: center;
+              font-weight: 600;
+              color: $tibia-brown-dark;
+            }
+
+            &.weight-cell {
+              text-align: center;
+              font-weight: 700;
+              color: $tibia-gold;
+              font-size: 0.95em;
+            }
+
+            &:last-child {
+              text-align: right;
+              font-weight: 600;
+            }
+
+            .winner-badge {
+              display: inline-block;
+              padding: 5px 12px;
+              border-radius: $border-radius-pill;
+              font-size: $font-size-xs;
+              font-weight: 700;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+
+              &.critical {
+                background: $error-light;
+                color: white;
+                border: 1px solid darken($error-light, 5%);
+              }
+
+              &.pierce {
+                background: #4ecdc4;
+                color: white;
+                border: 1px solid darken(#4ecdc4, 10%);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .results-section {
+    .details-section {
+      grid-template-columns: 1fr !important;
+    }
+
+    .results-table {
+      font-size: $font-size-xs;
+
+      thead th,
+      tbody td {
+        padding: 8px !important;
+      }
+    }
+  }
+}

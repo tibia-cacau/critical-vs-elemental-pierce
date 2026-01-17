@@ -1,0 +1,204 @@
+<div class="pierce-section build-section">
+  <h3>🗡️ Pierce Build (Híbrido)</h3>
+
+  <!-- Elemental Composition Subsection -->
+  <div class="elemental-composition-subsection">
+    <h4>
+      Composição Elemental
+      <span
+        class="total-badge"
+        [class.warning]="getPierceTotalElementalPercent() !== 100"
+      >
+        Total: {{ getPierceTotalElementalPercent() }}%
+      </span>
+    </h4>
+    <p class="hint">A soma deve ser 100%</p>
+
+    <div class="elements-grid-compact">
+      <div class="form-group-compact">
+        <label>⚔️ Physical %:</label>
+        <input
+          type="number"
+          [(ngModel)]="piercePhysicalPercent"
+          (ngModelChange)="piercePhysicalPercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>🔥 Fire %:</label>
+        <input
+          type="number"
+          [(ngModel)]="pierceFirePercent"
+          (ngModelChange)="pierceFirePercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>❄️ Ice %:</label>
+        <input
+          type="number"
+          [(ngModel)]="pierceIcePercent"
+          (ngModelChange)="pierceIcePercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>🌿 Earth %:</label>
+        <input
+          type="number"
+          [(ngModel)]="pierceEarthPercent"
+          (ngModelChange)="pierceEarthPercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>⚡ Energy %:</label>
+        <input
+          type="number"
+          [(ngModel)]="pierceEnergyPercent"
+          (ngModelChange)="pierceEnergyPercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>✨ Holy %:</label>
+        <input
+          type="number"
+          [(ngModel)]="pierceHolyPercent"
+          (ngModelChange)="pierceHolyPercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+
+      <div class="form-group-compact">
+        <label>💀 Death %:</label>
+        <input
+          type="number"
+          [(ngModel)]="pierceDeathPercent"
+          (ngModelChange)="pierceDeathPercentChange.emit($event)"
+          min="0"
+          max="100"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Pierce Stats Subsection -->
+  <div class="pierce-stats-subsection">
+    <h4>🎯 Stats de Pierce</h4>
+    <p class="hint-pierce">
+      Adicione os valores de pierce para cada elemento usado. O pierce tem 100%
+      de eficiência até 100% de resistência, depois 50%.
+    </p>
+
+    <div class="pierce-list">
+      <div
+        *ngFor="let pierce of pierces; let i = index; trackBy: trackByIndex"
+        class="pierce-item"
+      >
+        <div class="pierce-controls">
+          <div class="pierce-type form-group">
+            <label>Tipo de Dano:</label>
+            <select
+              [(ngModel)]="pierce.elementType"
+              (ngModelChange)="onPierceChange()"
+              class="element-select"
+            >
+              <option
+                *ngFor="let et of getAvailableElementTypes(pierce.elementType)"
+                [value]="et.value"
+              >
+                {{ et.label }}
+              </option>
+            </select>
+          </div>
+
+          <div class="pierce-value form-group">
+            <label>Pierce (%):</label>
+            <input
+              type="number"
+              [(ngModel)]="pierce.pierceValue"
+              (ngModelChange)="onPierceChange()"
+              min="0"
+              step="1"
+              placeholder="0"
+            />
+          </div>
+
+          <button
+            type="button"
+            class="btn-remove-pierce"
+            (click)="removePierce(i)"
+            [disabled]="pierces.length === 1"
+          >
+            ✖
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="btn-add-pierce"
+        (click)="addPierce()"
+        [disabled]="!canAddMorePierces()"
+      >
+        + Adicionar Pierce
+      </button>
+    </div>
+
+    <!-- Armor Penetration -->
+    <div class="armor-penetration-group">
+      <div class="form-group">
+        <label for="armorPenetration">Armor Penetration (%):</label>
+        <input
+          type="number"
+          id="armorPenetration"
+          [(ngModel)]="armorPenetration"
+          (ngModelChange)="armorPenetrationChange.emit($event)"
+          min="0"
+          step="1"
+          placeholder="0"
+        />
+      </div>
+    </div>
+
+    <!-- Hybrid Critical Stats -->
+    <h4>⚔️ Critical (Híbrido)</h4>
+    <div class="form-group">
+      <label for="pierceCritChance">Chance crítica (%):</label>
+      <input
+        type="number"
+        id="pierceCritChance"
+        [(ngModel)]="pierceCritChance"
+        (ngModelChange)="pierceCritChanceChange.emit($event)"
+        min="5"
+        step="0.1"
+        placeholder="5.0"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="pierceCritDamage">Dano crítico (%):</label>
+      <input
+        type="number"
+        id="pierceCritDamage"
+        [(ngModel)]="pierceCritDamage"
+        (ngModelChange)="pierceCritDamageChange.emit($event)"
+        min="10"
+        step="1"
+        placeholder="10"
+      />
+    </div>
+  </div>
+</div>

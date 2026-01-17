@@ -1,0 +1,66 @@
+@import "../../../../../../shared-styles/variables";
+
+.equipment-section {
+  background: $bg-light;
+  border: 2px solid $warning-yellow;
+  border-radius: $border-radius;
+  padding: 20px;
+  margin-bottom: 20px;
+
+  h3 {
+    color: $tibia-brown-dark;
+    margin-bottom: 15px;
+    margin-top: 0;
+
+    strong {
+      color: $tibia-gold;
+    }
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+  }
+
+  .form-group {
+    margin-bottom: 0;
+
+    label {
+      display: block;
+      color: $tibia-brown-dark;
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: $font-size-md;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      background: $bg-white;
+      color: $gray-dark;
+      border: 2px solid $tibia-gold;
+      border-radius: 4px;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        outline: none;
+        border-color: $gold-hover;
+      }
+
+      &::placeholder {
+        color: $gray-medium;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .equipment-section {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+}

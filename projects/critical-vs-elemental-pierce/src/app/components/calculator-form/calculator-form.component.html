@@ -1,588 +1,81 @@
 <div class="calculator-container">
   <h2>⚔️ Calculadora Critical vs Elemental Pierce</h2>
 
-  <!-- Monster Selection Section -->
-  <div class="monster-section">
-    <div class="mode-toggle">
-      <button
-        class="toggle-mode-btn"
-        [class.active]="useSessionMode"
-        (click)="toggleSessionMode()"
-      >
-        📋 Parse de Sessão
-      </button>
-      <button
-        class="toggle-mode-btn"
-        [class.active]="!useSessionMode"
-        (click)="useSessionMode = false"
-      >
-        🎯 Seleção Manual
-      </button>
+  <!-- Monster Selection Component -->
+  <app-monster-selection
+    [(useSessionMode)]="useSessionMode"
+    [(selectedMonsters)]="selectedMonsters"
+    (sessionDataChange)="sessionData = $event"
+  ></app-monster-selection>
+
+  <!-- Equipment Section Component -->
+  <app-equipment-section
+    [(legsTier)]="legsTier"
+    [(bootsTier)]="bootsTier"
+    [(hitsPerHour)]="hitsPerHour"
+  ></app-equipment-section>
+
+  <!-- Builds Grid (Two-Column Layout) -->
+  <div class="builds-grid">
+    <!-- Critical Build Component -->
+    <div class="build-column critical-column">
+      <app-critical-build-section
+        [(criticalPhysicalPercent)]="criticalPhysicalPercent"
+        [(criticalFirePercent)]="criticalFirePercent"
+        [(criticalIcePercent)]="criticalIcePercent"
+        [(criticalEarthPercent)]="criticalEarthPercent"
+        [(criticalEnergyPercent)]="criticalEnergyPercent"
+        [(criticalHolyPercent)]="criticalHolyPercent"
+        [(criticalDeathPercent)]="criticalDeathPercent"
+        [(baseCritChance)]="baseCritChance"
+        [(criticalDamage)]="criticalDamage"
+      ></app-critical-build-section>
     </div>
 
-    <!-- Session Parser Mode -->
-    <div *ngIf="useSessionMode" class="session-parser-section">
-      <h3>📋 Cole o texto da sua sessão do Tibia:</h3>
-      <textarea
-        [(ngModel)]="sessionText"
-        (ngModelChange)="onSessionTextChange()"
-        placeholder="Session data: From 2023-09-13, 19:18:54 to 2023-09-13, 20:18:54&#10;Session: 01:00h&#10;Killed Monsters:&#10;  251x darklight striker&#10;  251x darklight matter&#10;  160x walking pillar&#10;  156x darklight source"
-        rows="10"
-        class="session-textarea"
-      ></textarea>
-
-      <button
-        class="btn-parse-session"
-        (click)="parseSession()"
-        [disabled]="isParsingSession || !sessionText.trim()"
-      >
-        <span *ngIf="!isParsingSession">🔍 Extrair Monstros</span>
-        <span *ngIf="isParsingSession">⏳ Processando...</span>
-      </button>
-
-      <!-- Session Results -->
-      <div *ngIf="sessionData" class="session-results">
-        <h4>📊 Resumo da Sessão:</h4>
-        <div class="session-info">
-          <p *ngIf="sessionData.sessionStart">
-            <strong>Início:</strong> {{ sessionData.sessionStart }}
-          </p>
-          <p *ngIf="sessionData.sessionEnd">
-            <strong>Fim:</strong> {{ sessionData.sessionEnd }}
-          </p>
-          <p *ngIf="sessionData.duration">
-            <strong>Duração:</strong> {{ sessionData.duration }}
-          </p>
-          <p><strong>Total de Kills:</strong> {{ getTotalKills() }}</p>
-          <p>
-            <strong>Monstros Encontrados:</strong>
-            {{ selectedMonsters.length }} de
-            {{ sessionData.killedMonsters.length }}
-          </p>
-        </div>
-
-        <h4>🎯 Monstros da Sessão:</h4>
-        <div class="killed-monsters-list">
-          <div
-            *ngFor="
-              let km of sessionData.killedMonsters;
-              trackBy: trackByKilledMonster
-            "
-            class="killed-monster-item"
-            [class.not-found]="!km.monster"
-          >
-            <span class="quantity">{{ km.quantity }}x</span>
-            <span class="name">{{ km.name }}</span>
-            <span *ngIf="!km.monster" class="not-found-badge"
-              >❌ Não encontrado</span
-            >
-            <span *ngIf="km.monster" class="found-badge">✅</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Manual Selection Mode -->
-    <div *ngIf="!useSessionMode">
-      <button class="toggle-btn" (click)="toggleMonsterSelector()">
-        {{ showMonsterSelector ? "▼" : "▶" }} Selecionar Monstros ({{
-          selectedMonsters.length
-        }}
-        selecionados)
-      </button>
-
-      <div class="monster-selector-content" *ngIf="showMonsterSelector">
-        <div class="search-bar">
-          <input
-            type="text"
-            [(ngModel)]="monsterSearch"
-            (ngModelChange)="filterMonsters()"
-            placeholder="Digite pelo menos 3 letras para buscar..."
-            class="monster-search"
-          />
-          <small
-            class="search-hint"
-            *ngIf="monsterSearch.length > 0 && monsterSearch.length < 3"
-          >
-            ⚠️ Digite pelo menos 3 caracteres para buscar
-          </small>
-        </div>
-
-        <div class="monster-list" *ngIf="filteredMonsters.length > 0">
-          <div
-            *ngFor="let monster of filteredMonsters; trackBy: trackByMonsterId"
-            class="monster-item"
-            [class.selected]="isMonsterSelected(monster)"
-            (click)="toggleMonster(monster)"
-          >
-            <span class="monster-name">{{ monster.name }}</span>
-            <span class="monster-hp">{{ monster.hitpoints }} HP</span>
-          </div>
-        </div>
-
-        <div
-          class="no-results"
-          *ngIf="monsterSearch.length >= 3 && filteredMonsters.length === 0"
-        >
-          🔍 Nenhum monstro encontrado
-        </div>
-
-        <div class="selected-monsters" *ngIf="selectedMonsters.length > 0">
-          <h4>Monstros Selecionados:</h4>
-          <div class="selected-monster-tags">
-            <span
-              *ngFor="
-                let monster of selectedMonsters;
-                trackBy: trackByMonsterId
-              "
-              class="monster-tag"
-              (click)="removeMonster(monster)"
-            >
-              {{ monster.name }} ✖
-            </span>
-          </div>
-        </div>
-      </div>
+    <!-- Pierce Build Component -->
+    <div class="build-column pierce-column">
+      <app-pierce-build-section
+        [(piercePhysicalPercent)]="piercePhysicalPercent"
+        [(pierceFirePercent)]="pierceFirePercent"
+        [(pierceIcePercent)]="pierceIcePercent"
+        [(pierceEarthPercent)]="pierceEarthPercent"
+        [(pierceEnergyPercent)]="pierceEnergyPercent"
+        [(pierceHolyPercent)]="pierceHolyPercent"
+        [(pierceDeathPercent)]="pierceDeathPercent"
+        [(pierces)]="pierces"
+        [(armorPenetration)]="armorPenetration"
+        [(pierceCritChance)]="pierceCritChance"
+        [(pierceCritDamage)]="pierceCritDamage"
+      ></app-pierce-build-section>
     </div>
   </div>
 
-  <!-- Elemental Composition Section -->
-  <div class="inputs-section elemental-composition-section">
-    <h3>
-      🌟 Composição Elemental do Dano
-      <span
-        class="total-badge"
-        [class.warning]="getTotalElementalPercent() !== 100"
-        >(Total: {{ getTotalElementalPercent() }}%)</span
-      >
-    </h3>
-    <p class="hint">
-      Configure a % de cada tipo de dano. O total deve somar 100%.
-    </p>
-
-    <div class="form-row elements-grid">
-      <div class="form-group">
-        <label for="physicalPercent">⚔️ Físico (%):</label>
-        <input
-          type="number"
-          id="physicalPercent"
-          [(ngModel)]="physicalPercent"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          max="100"
-          step="1"
-          placeholder="100"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="firePercent">🔥 Fogo (%):</label>
-        <input
-          type="number"
-          id="firePercent"
-          [(ngModel)]="firePercent"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          max="100"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="icePercent">❄️ Gelo (%):</label>
-        <input
-          type="number"
-          id="icePercent"
-          [(ngModel)]="icePercent"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          max="100"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="earthPercent">🌿 Terra (%):</label>
-        <input
-          type="number"
-          id="earthPercent"
-          [(ngModel)]="earthPercent"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          max="100"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="energyPercent">⚡ Energia (%):</label>
-        <input
-          type="number"
-          id="energyPercent"
-          [(ngModel)]="energyPercent"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          max="100"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="holyPercent">✨ Sagrado (%):</label>
-        <input
-          type="number"
-          id="holyPercent"
-          [(ngModel)]="holyPercent"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          max="100"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="deathPercent">💀 Morte (%):</label>
-        <input
-          type="number"
-          id="deathPercent"
-          [(ngModel)]="deathPercent"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          max="100"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-    </div>
-  </div>
-
-  <!-- Critical Build Section -->
-  <div class="build-section critical-section">
-    <h3>💥 Critical Build</h3>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label for="baseCritChance">Chance de Critical (%):</label>
-        <input
-          type="number"
-          id="baseCritChance"
-          [(ngModel)]="baseCritChance"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          max="100"
-          step="0.5"
-          placeholder="12.0"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="criticalDamage">Dano Critical (%):</label>
-        <input
-          type="number"
-          id="criticalDamage"
-          [(ngModel)]="criticalDamage"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          step="1"
-          placeholder="72.0"
-        />
-      </div>
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label for="legsTier">Tier da Legs (0-10):</label>
-        <input
-          type="number"
-          id="legsTier"
-          [(ngModel)]="legsTier"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          max="10"
-          step="1"
-          placeholder="10"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="bootsTier">Tier da Bota (0-10):</label>
-        <input
-          type="number"
-          id="bootsTier"
-          [(ngModel)]="bootsTier"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          max="10"
-          step="1"
-          placeholder="10"
-        />
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label for="hitsPerHour">Hits por Hora:</label>
-      <input
-        type="number"
-        id="hitsPerHour"
-        [(ngModel)]="hitsPerHour"
-        (ngModelChange)="onInputChange()"
-        min="1"
-        step="100"
-        placeholder="3600"
-      />
-    </div>
-  </div>
-
-  <!-- Pierce Build Section -->
-  <div class="build-section pierce-section">
-    <h3>🎯 Pierce Build</h3>
-    <p class="hint-pierce">
-      ⚠️ Pierce aumenta a resistência do monstro (fazendo ele apanhar mais dano)
-    </p>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label for="physicalPierce">⚔️ Physical Pierce (%):</label>
-        <input
-          type="number"
-          id="physicalPierce"
-          [(ngModel)]="physicalPierce"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="firePierce">🔥 Fire Pierce (%):</label>
-        <input
-          type="number"
-          id="firePierce"
-          [(ngModel)]="firePierce"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label for="icePierce">❄️ Ice Pierce (%):</label>
-        <input
-          type="number"
-          id="icePierce"
-          [(ngModel)]="icePierce"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="earthPierce">🌿 Earth Pierce (%):</label>
-        <input
-          type="number"
-          id="earthPierce"
-          [(ngModel)]="earthPierce"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label for="energyPierce">⚡ Energy Pierce (%):</label>
-        <input
-          type="number"
-          id="energyPierce"
-          [(ngModel)]="energyPierce"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="holyPierce">✨ Holy Pierce (%):</label>
-        <input
-          type="number"
-          id="holyPierce"
-          [(ngModel)]="holyPierce"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label for="deathPierce">💀 Death Pierce (%):</label>
-        <input
-          type="number"
-          id="deathPierce"
-          [(ngModel)]="deathPierce"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="armorPenetration">🛡️ Armor Penetration (%):</label>
-        <input
-          type="number"
-          id="armorPenetration"
-          [(ngModel)]="armorPenetration"
-          (ngModelChange)="onInputChange()"
-          min="0"
-          step="1"
-          placeholder="0"
-        />
-      </div>
-    </div>
-  </div>
-
-  <!-- Calculate Button -->
+  <!-- Action Section -->
   <div class="action-section">
     <button
       class="btn-calculate"
       (click)="calculate()"
-      [disabled]="
-        isCalculating ||
-        selectedMonsters.length === 0 ||
-        getTotalElementalPercent() !== 100
-      "
+      [disabled]="!canCalculate() || isCalculating"
     >
-      <span *ngIf="!isCalculating">Calcular Comparação</span>
-      <span *ngIf="isCalculating">Calculando...</span>
+      <span *ngIf="!isCalculating">🎯 Calcular e Comparar</span>
+      <span *ngIf="isCalculating">⏳ Calculando...</span>
     </button>
 
-    <p class="validation-hint" *ngIf="getTotalElementalPercent() !== 100">
-      ⚠️ A composição elemental deve somar exatamente 100% (atualmente:
-      {{ getTotalElementalPercent() }}%)
-    </p>
+    <div class="validation-hints" *ngIf="!canCalculate()">
+      <p *ngFor="let hint of getValidationHints()" class="validation-hint">
+        ⚠️ {{ hint }}
+      </p>
+    </div>
   </div>
 
   <!-- Error Message -->
-  <div class="error-message" *ngIf="errorMessage">
+  <div *ngIf="errorMessage" class="error-message">
     {{ errorMessage }}
   </div>
 
-  <!-- Results Section -->
-  <div class="results-section" *ngIf="comparisonResult">
-    <div class="recommendation-section" [ngClass]="getRecommendationClass()">
-      <div
-        class="icon-frame"
-        [ngClass]="getRecommendationClass()"
-        *ngIf="getRecommendationImage()"
-      >
-        <img [src]="getRecommendationImage()" alt="Recommendation icon" />
-      </div>
-      <div class="recommendation-content">
-        <h3>🏆 Recomendação:</h3>
-        <p class="recommendation-text">{{ comparisonResult.recommendation }}</p>
-      </div>
-    </div>
-
-    <div class="details-section">
-      <div class="result-card critical-card">
-        <h4>💥 Critical Build</h4>
-        <div class="stats">
-          <p>
-            <strong>Aumento Médio:</strong>
-            {{
-              comparisonResult.criticalBuildResult.averageIncreasePercentage.toFixed(
-                2
-              )
-            }}%
-          </p>
-          <p>
-            <strong>DPS Efetivo:</strong>
-            {{ comparisonResult.criticalBuildResult.effectiveDps.toFixed(2) }}
-          </p>
-          <p *ngIf="comparisonResult.criticalBuildResult.adjustedCritChance">
-            <strong>Chance Crítica Ajustada:</strong>
-            {{
-              comparisonResult.criticalBuildResult.adjustedCritChance.toFixed(
-                2
-              )
-            }}%
-          </p>
-        </div>
-      </div>
-
-      <div class="result-card pierce-card">
-        <h4>🎯 Pierce Build</h4>
-        <div class="stats">
-          <p>
-            <strong>Aumento Médio:</strong>
-            {{
-              comparisonResult.pierceBuildResult.averageIncreasePercentage.toFixed(
-                2
-              )
-            }}%
-          </p>
-          <p>
-            <strong>DPS Efetivo:</strong>
-            {{ comparisonResult.pierceBuildResult.effectiveDps.toFixed(2) }}
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <div class="monster-results">
-      <h4>📊 Resultados por Monstro:</h4>
-      <table class="results-table">
-        <thead>
-          <tr>
-            <th>Monstro</th>
-            <th>Critical DPS</th>
-            <th>Pierce DPS</th>
-            <th>Melhor Build</th>
-            <th>Diferença</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            *ngFor="
-              let result of comparisonResult.monsterComparisons;
-              trackBy: trackByResultMonster
-            "
-          >
-            <td>{{ result.monsterName }}</td>
-            <td>{{ result.criticalBuildDamage.toFixed(2) }}</td>
-            <td>{{ result.pierceBuildDamage.toFixed(2) }}</td>
-            <td>
-              <span
-                class="winner-badge"
-                [ngClass]="{
-                  critical: result.betterBuild === 'CRITICAL',
-                  pierce: result.betterBuild === 'PIERCE',
-                }"
-              >
-                {{ result.betterBuild }}
-              </span>
-            </td>
-            <td>{{ result.damagePercentageDifference.toFixed(2) }}%</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <!-- Results Display Component -->
+  <app-results-display
+    [results]="comparisonResult"
+    [useSessionMode]="useSessionMode"
+  ></app-results-display>
 </div>

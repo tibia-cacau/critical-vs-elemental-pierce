@@ -5,6 +5,7 @@ import {
 } from '../models/damage-calculator.model';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
+import { ConfigService } from './config.service';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -12,12 +13,17 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class DamageCalculatorApiService {
-  private apiUrl = 'http://localhost:8080/api/calculator';
+  private apiUrl: string;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private configService: ConfigService,
+  ) {
+    this.apiUrl = `${this.configService.getApiUrl()}/calculator`;
+  }
 
   compareBuilds(
-    request: DamageComparisonRequest
+    request: DamageComparisonRequest,
   ): Observable<DamageComparisonResponse> {
     return this.http.post<DamageComparisonResponse>(
       `${this.apiUrl}/compare`,
@@ -26,7 +32,7 @@ export class DamageCalculatorApiService {
         headers: new HttpHeaders({
           'Content-Type': 'application/json',
         }),
-      }
+      },
     );
   }
 
@@ -52,7 +58,7 @@ export class DamageCalculatorApiService {
         headers: new HttpHeaders({
           'Content-Type': 'application/json',
         }),
-      }
+      },
     );
   }
 }

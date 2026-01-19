@@ -22,6 +22,7 @@
     <textarea
       [(ngModel)]="sessionText"
       (ngModelChange)="onSessionTextChange()"
+      (paste)="onPaste()"
       placeholder="Session data: From 2023-09-13, 19:18:54 to 2023-09-13, 20:18:54&#10;Session: 01:00h&#10;Killed Monsters:&#10;  251x darklight striker&#10;  251x darklight matter&#10;  160x walking pillar&#10;  156x darklight source"
       rows="10"
       class="session-textarea"

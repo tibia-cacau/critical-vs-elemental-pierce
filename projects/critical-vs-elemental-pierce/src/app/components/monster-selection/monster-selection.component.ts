@@ -44,6 +44,15 @@ export class MonsterSelectionComponent {
     this.selectedMonstersChange.emit([]);
   }
 
+  onPaste(): void {
+    // Aguarda o ngModel atualizar e então faz o parse automaticamente
+    setTimeout(() => {
+      if (this.sessionText.trim()) {
+        this.parseSession();
+      }
+    }, 100);
+  }
+
   parseSession(): void {
     if (!this.sessionText.trim()) return;
 
@@ -83,7 +92,6 @@ export class MonsterSelectionComponent {
   }
 
   extractSessionData(text: string): SessionData {
-    const lines = text.split('\n').filter((line) => line.trim());
     const data: SessionData = {
       killedMonsters: [],
     };
@@ -93,6 +101,9 @@ export class MonsterSelectionComponent {
     if (lootedItemsIndex !== -1) {
       text = text.substring(0, lootedItemsIndex);
     }
+
+    // Agora divide as linhas após truncar
+    const lines = text.split('\n').filter((line) => line.trim());
 
     const sessionDateRegex = /Session data: From (.+), to (.+)/i;
     const sessionDurationRegex = /Session: (.+)/i;

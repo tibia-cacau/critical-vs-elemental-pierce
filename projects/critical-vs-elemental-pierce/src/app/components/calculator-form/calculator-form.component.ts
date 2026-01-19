@@ -187,6 +187,11 @@ export class CalculatorFormComponent {
 
     this.apiService.compareBuilds(request).subscribe({
       next: (response) => {
+        console.log('API Response received:', response);
+        console.log(
+          'Monster comparisons in response:',
+          response.monsterComparisons,
+        );
         this.comparisonResult = response;
         this.isCalculating = false;
       },

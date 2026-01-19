@@ -3,17 +3,19 @@
   <div class="recommendation-section">
     <div
       class="icon-frame"
-      [class.pierce]="results.recommendation.includes('Pierce')"
-      [class.critical]="results.recommendation.includes('Critical')"
+      [class.pierce]="results.recommendation.toUpperCase().includes('PIERCE')"
+      [class.critical]="
+        results.recommendation.toUpperCase().includes('CRITICAL')
+      "
     >
       <img
-        *ngIf="results.recommendation.includes('Pierce')"
+        *ngIf="results.recommendation.toUpperCase().includes('PIERCE')"
         src="assets/images/Proficiency_Type_Element_Pierce_Energy.gif"
         alt="Pierce Icon"
       />
       <img
-        *ngIf="results.recommendation.includes('Critical')"
-        src="assets/images/crit_icon.png"
+        *ngIf="results.recommendation.toUpperCase().includes('CRITICAL')"
+        src="assets/images/Critical_Hit_Effect.gif"
         alt="Critical Icon"
       />
     </div>
@@ -38,7 +40,12 @@
             results.criticalBuildResult.averageIncreasePercentage.toFixed(2)
           }}%
         </p>
-        <p *ngIf="results.criticalBuildResult.adjustedCritChance !== undefined">
+        <p
+          *ngIf="
+            results.criticalBuildResult.adjustedCritChance !== null &&
+            results.criticalBuildResult.adjustedCritChance !== undefined
+          "
+        >
           <strong>Chance Crítica Ajustada:</strong>
           {{ results.criticalBuildResult.adjustedCritChance.toFixed(2) }}%
         </p>
@@ -56,7 +63,12 @@
           <strong>Aumento Médio:</strong>
           {{ results.pierceBuildResult.averageIncreasePercentage.toFixed(2) }}%
         </p>
-        <p *ngIf="results.pierceBuildResult.adjustedCritChance !== undefined">
+        <p
+          *ngIf="
+            results.pierceBuildResult.adjustedCritChance !== null &&
+            results.pierceBuildResult.adjustedCritChance !== undefined
+          "
+        >
           <strong>Chance Crítica Ajustada:</strong>
           {{ results.pierceBuildResult.adjustedCritChance.toFixed(2) }}%
         </p>

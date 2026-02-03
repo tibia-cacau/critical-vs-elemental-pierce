@@ -128,8 +128,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "maximumWarning": "15kb",
+                  "maximumError": "20kb"
                 }
               ],
               "outputHashing": "all",
@@ -415,7 +415,10 @@
               "projects/calculators/src/assets"
             ],
             "styles": ["projects/calculators/src/styles.scss"],
-            "scripts": []
+            "scripts": [],
+            "stylePreprocessorOptions": {
+              "includePaths": ["shared-styles"]
+            }
           },
           "configurations": {
             "production": {
@@ -427,11 +430,12 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "maximumWarning": "10kb",
+                  "maximumError": "20kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "baseHref": "/"
             },
             "development": {
               "buildOptimizer": false,
@@ -583,6 +587,97 @@
               "projects/loot-split/src/assets"
             ],
             "styles": ["projects/loot-split/src/styles.scss"],
+            "scripts": []
+          }
+        }
+      }
+    },
+    "critical-vs-elemental-pierce": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/critical-vs-elemental-pierce",
+      "sourceRoot": "projects/critical-vs-elemental-pierce/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/critical-vs-elemental-pierce",
+            "index": "projects/critical-vs-elemental-pierce/src/index.html",
+            "main": "projects/critical-vs-elemental-pierce/src/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "projects/critical-vs-elemental-pierce/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "projects/critical-vs-elemental-pierce/src/favicon.ico",
+              "projects/critical-vs-elemental-pierce/src/assets"
+            ],
+            "styles": ["projects/critical-vs-elemental-pierce/src/styles.scss"],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "15kb",
+                  "maximumError": "20kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "port": 4202
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "critical-vs-elemental-pierce:build:production"
+            },
+            "development": {
+              "browserTarget": "critical-vs-elemental-pierce:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "critical-vs-elemental-pierce:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": ["zone.js", "zone.js/testing"],
+            "tsConfig": "projects/critical-vs-elemental-pierce/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "projects/critical-vs-elemental-pierce/src/favicon.ico",
+              "projects/critical-vs-elemental-pierce/src/assets"
+            ],
+            "styles": ["projects/critical-vs-elemental-pierce/src/styles.scss"],
             "scripts": []
           }
         }

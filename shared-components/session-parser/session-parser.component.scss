@@ -1,0 +1,182 @@
+@import "../../shared-styles/variables";
+
+.session-parser-container {
+  padding: 20px;
+  background: $bg-tibia-gold;
+  border: 2px solid $tibia-gold;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba($tibia-gold, 0.2);
+  margin-bottom: 20px;
+
+  h3 {
+    color: $gray-dark;
+    margin-bottom: 15px;
+    margin-top: 0;
+  }
+
+  h4 {
+    color: $gray-dark;
+    margin-top: 0;
+    margin-bottom: 15px;
+  }
+
+  .session-textarea {
+    width: 100%;
+    min-height: 200px;
+    padding: 15px;
+    background: $bg-white;
+    color: $gray-dark;
+    border: 2px solid $tibia-gold;
+    border-radius: 4px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    resize: vertical;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: $gold-hover;
+    }
+
+    &::placeholder {
+      color: $gray-medium;
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+
+    .btn-parse-session,
+    .btn-clear-session {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .btn-parse-session {
+      background: $tibia-gold;
+      color: $tibia-brown-dark;
+
+      &:hover:not(:disabled) {
+        background: $gold-hover;
+      }
+    }
+
+    .btn-clear-session {
+      background: $error-red;
+      color: $bg-white;
+
+      &:hover:not(:disabled) {
+        background: darken($error-red, 10%);
+      }
+    }
+  }
+
+  .session-results {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba($tibia-gold, 0.1);
+    border: 2px solid $tibia-gold;
+    border-radius: 4px;
+
+    .session-info {
+      margin-bottom: 20px;
+
+      p {
+        margin: 8px 0;
+        color: $gray-dark;
+        font-size: 14px;
+
+        strong {
+          color: $tibia-gold;
+        }
+      }
+    }
+
+    .killed-monsters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+
+      .killed-monster-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        background: $bg-white;
+        border-radius: 4px;
+        border: 1px solid $border-light;
+
+        .quantity {
+          font-weight: bold;
+          color: $tibia-gold;
+          min-width: 50px;
+        }
+
+        .name {
+          flex: 1;
+          color: $gray-dark;
+        }
+      }
+    }
+
+    .looted-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      margin-top: 10px;
+
+      .looted-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        background: $bg-white;
+        border-radius: 4px;
+        border: 1px solid $border-light;
+
+        .quantity {
+          font-weight: bold;
+          color: $tibia-green;
+          min-width: 50px;
+        }
+
+        .name {
+          flex: 1;
+          color: $gray-dark;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .session-parser-container {
+    padding: 15px;
+
+    .action-buttons {
+      flex-direction: column;
+
+      .btn-parse-session,
+      .btn-clear-session {
+        width: 100%;
+      }
+    }
+  }
+}

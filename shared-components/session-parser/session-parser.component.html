@@ -1,0 +1,68 @@
+<div class="session-parser-container">
+  <h3>📋 Cole o texto da sua sessão do Tibia:</h3>
+  <textarea
+    [(ngModel)]="sessionText"
+    (paste)="onPaste()"
+    [placeholder]="placeholder"
+    rows="10"
+    class="session-textarea"
+  ></textarea>
+
+  <div class="action-buttons">
+    <button
+      class="btn-parse-session"
+      (click)="parseSession()"
+      [disabled]="isParsingSession || !sessionText.trim()"
+    >
+      <span *ngIf="!isParsingSession">🔍 Extrair Monstros</span>
+      <span *ngIf="isParsingSession">⏳ Processando...</span>
+    </button>
+
+    <button
+      class="btn-clear-session"
+      (click)="clearSession()"
+      [disabled]="!sessionText.trim()"
+    >
+      🗑️ Limpar
+    </button>
+  </div>
+
+  <!-- Session Results -->
+  <div *ngIf="sessionData && showSessionSummary" class="session-results">
+    <h4>📊 Resumo da Sessão:</h4>
+    <div class="session-info">
+      <p *ngIf="sessionData.sessionStart">
+        <strong>Início:</strong> {{ sessionData.sessionStart }}
+      </p>
+      <p *ngIf="sessionData.sessionEnd">
+        <strong>Fim:</strong> {{ sessionData.sessionEnd }}
+      </p>
+      <p *ngIf="sessionData.duration">
+        <strong>Duração:</strong> {{ sessionData.duration }}
+      </p>
+      <p><strong>Total de Kills:</strong> {{ getTotalKills() }}</p>
+      <p>
+        <strong>Monstros Encontrados:</strong>
+        {{ sessionData.killedMonsters.length }}
+      </p>
+      <p>
+        <strong>Itens Lootados:</strong>
+        {{ sessionData.lootedItems.length }}
+      </p>
+    </div>
+
+    <h4>🎯 Monstros da Sessão:</h4>
+    <div class="killed-monsters-list">
+      <div
+        *ngFor="
+          let km of sessionData.killedMonsters;
+          trackBy: trackByKilledMonster
+        "
+        class="killed-monster-item"
+      >
+        <span class="quantity">{{ km.quantity }}x</span>
+        <span class="name">{{ km.name }}</span>
+      </div>
+    </div>
+  </div>
+</div>

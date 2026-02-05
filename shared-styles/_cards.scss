@@ -2,46 +2,140 @@
 
 // Main container
 .tibia-container {
-  padding: 15px;
-  max-width: 1200px;
+  padding: 20px;
+  max-width: 1000px;
   margin: 0 auto;
-  background: $bg-dark;
-  backdrop-filter: $backdrop-blur;
-  border-radius: $border-radius;
-  min-height: calc(100vh - 200px);
 }
 
-// Card/Section
+// ============================================
+// Standard Tibia Cacau Card
+// ============================================
 .tibia-card {
-  background: $bg-light;
-  border: $border-gold;
+  background: $tibia-gold-light;
+  border: 2px solid $tibia-gold;
   border-radius: $border-radius;
-  padding: $spacing-lg;
+  box-shadow: 0 4px 12px rgba($tibia-brown-dark, 0.3);
 
-  h2,
-  h3,
-  h4 {
-    color: $tibia-brown-dark;
-    margin-top: 0;
+  // Header com fundo dourado
+  .card-header {
+    background: $tibia-gold;
+    padding: 20px;
+    border-radius: $border-radius $border-radius 0 0;
+
+    h1,
+    h2,
+    h3 {
+      color: $tibia-brown-dark;
+      font-weight: bold;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      mat-icon {
+        color: $tibia-brown-dark;
+      }
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+
+    h3 {
+      font-size: 20px;
+    }
   }
 
-  h2 {
-    font-size: $font-size-xxl;
-    text-align: center;
-    text-shadow: $text-shadow;
-    margin-bottom: $spacing-lg;
+  // Content area
+  .card-content {
+    padding: 20px;
+
+    section {
+      margin-bottom: 30px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    h2,
+    h3,
+    h4 {
+      color: $tibia-brown-dark;
+      font-weight: bold;
+      margin-bottom: 15px;
+      border-bottom: 2px solid $tibia-gold;
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    h4 {
+      font-size: 16px;
+    }
+
+    p {
+      color: $tibia-gray;
+      line-height: 1.6;
+      margin-bottom: 12px;
+
+      strong {
+        color: $tibia-brown-dark;
+        font-weight: bold;
+      }
+
+      a {
+        color: $tibia-brown-dark;
+        text-decoration: none;
+        border-bottom: 1px dotted $tibia-brown-dark;
+        font-weight: bold;
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: $tibia-green;
+          border-bottom: 1px solid $tibia-green;
+        }
+      }
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        margin-bottom: 10px;
+        color: $tibia-gray;
+
+        a {
+          color: $tibia-brown-dark;
+          text-decoration: none;
+          font-weight: bold;
+          transition: all 0.3s ease;
+
+          &:hover {
+            color: $tibia-green;
+          }
+        }
+      }
+    }
   }
 
-  h3 {
-    font-size: $font-size-lg;
-    margin-bottom: $spacing-md;
-    border-bottom: $border-gold;
-    padding-bottom: $spacing-sm;
-  }
-
-  p {
-    color: $tibia-gray;
-    line-height: 1.6;
+  // Highlight sections
+  .highlight-section {
+    background: rgba($tibia-gold, 0.2);
+    padding: 15px;
+    border-radius: $border-radius;
+    border-left: 4px solid $tibia-gold;
   }
 }
 

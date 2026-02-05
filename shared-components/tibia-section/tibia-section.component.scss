@@ -1,0 +1,100 @@
+@import "../../shared-styles/variables";
+
+.tibia-section {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+
+  .section-title {
+    margin: 0 0 15px 0;
+    font-size: 1.2rem;
+    color: $tibia-brown-dark;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .section-icon {
+      font-size: 1.4rem;
+    }
+  }
+
+  .section-content {
+    p {
+      margin: 10px 0;
+      line-height: 1.6;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    ul {
+      margin: 10px 0;
+      padding-left: 25px;
+
+      li {
+        margin: 5px 0;
+        line-height: 1.5;
+      }
+    }
+
+    strong {
+      color: $tibia-brown-dark;
+      font-weight: 600;
+    }
+
+    a {
+      color: $tibia-gold;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $tibia-gold;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // Variants
+  &--info {
+    background: rgba($tibia-gold, 0.2);
+    border-left: 4px solid $tibia-gold;
+
+    .section-title {
+      color: $tibia-brown-dark;
+    }
+  }
+
+  &--warning {
+    background: rgba($tibia-red, 0.1);
+    border-left: 4px solid $tibia-red;
+
+    .section-title {
+      color: $tibia-red;
+    }
+  }
+
+  &--success {
+    background: rgba($tibia-green, 0.15);
+    border-left: 4px solid $tibia-green;
+
+    .section-title {
+      color: $tibia-green;
+    }
+  }
+
+  &--highlight {
+    background: $bg-tibia-gold;
+    border-left: 4px solid $tibia-gold;
+    box-shadow: 0 2px 8px rgba($tibia-brown-dark, 0.1);
+
+    .section-title {
+      color: $tibia-brown-dark;
+    }
+  }
+}

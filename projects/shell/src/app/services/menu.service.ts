@@ -85,12 +85,24 @@ export class MenuService {
 					route: '/weekly-tasks',
 				},
 				{
-					id: 'session-analyzer',
-					label: 'Session Analyzer',
+					id: 'session-Analyser',
+					label: 'Session Analyser',
 					icon: '📊',
-					route: '/weekly-tasks/session-analyzer',
+					route: '/weekly-tasks/session-analyser',
 				},
 			],
+		},
+		{
+			id: 'about',
+			label: 'About & Credits',
+			icon: 'ℹ️',
+			route: '/about',
+		},
+		{
+			id: 'contact',
+			label: 'Contact',
+			icon: '📧',
+			route: '/contact',
 		},
 	];
 

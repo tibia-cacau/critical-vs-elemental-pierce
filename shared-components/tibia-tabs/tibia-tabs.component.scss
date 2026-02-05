@@ -1,0 +1,60 @@
+@import "../../shared-styles/variables";
+
+nav.tabs {
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  border-bottom: 2px solid $tibia-gold;
+  padding: 0;
+  margin: 0 0 20px 0;
+  box-shadow: 0 2px 4px rgba(75, 46, 5, 0.1);
+
+  a {
+    flex: 1;
+    padding: 20px 30px;
+    text-align: center;
+    text-decoration: none;
+    color: $tibia-gray;
+    font-weight: 600;
+    font-size: 1rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+
+    .tab-icon {
+      font-size: 1.3rem;
+    }
+
+    &:hover {
+      background: rgba($tibia-gold, 0.1);
+      color: $tibia-brown-dark;
+    }
+
+    &.active {
+      background: rgba($tibia-gold, 0.2);
+      color: $tibia-brown-dark;
+      border-bottom-color: $tibia-gold;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  nav.tabs {
+    flex-direction: column;
+
+    a {
+      max-width: 100%;
+      border-bottom: 1px solid $tibia-gold;
+      border-left: 3px solid transparent;
+
+      &.active {
+        border-bottom-color: $tibia-gold;
+        border-left-color: $tibia-gold;
+      }
+    }
+  }
+}

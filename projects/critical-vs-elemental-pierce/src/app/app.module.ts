@@ -6,6 +6,7 @@ import { CriticalBuildSectionComponent } from './components/critical-build-secti
 import { EquipmentSectionComponent } from './components/equipment-section/equipment-section.component';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
+import { MatIconModule } from '@angular/material/icon';
 import { MonsterSelectionComponent } from './components/monster-selection/monster-selection.component';
 import { NgModule } from '@angular/core';
 import { PierceBuildSectionComponent } from './components/pierce-build-section/pierce-build-section.component';
@@ -21,7 +22,13 @@ import { ResultsDisplayComponent } from './components/results-display/results-di
     PierceBuildSectionComponent,
     ResultsDisplayComponent,
   ],
-  imports: [CommonModule, AppRoutingModule, FormsModule, HttpClientModule],
+  imports: [
+    CommonModule,
+    AppRoutingModule,
+    FormsModule,
+    HttpClientModule,
+    MatIconModule,
+  ],
   providers: [],
 })
 export class AppModule {}

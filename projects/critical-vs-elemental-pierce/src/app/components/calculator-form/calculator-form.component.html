@@ -1,81 +1,77 @@
-<div class="calculator-container">
-  <h2>⚔️ Calculadora Critical vs Elemental Pierce</h2>
+<!-- Monster Selection Component -->
+<app-monster-selection
+  [(useSessionMode)]="useSessionMode"
+  [(selectedMonsters)]="selectedMonsters"
+  (sessionDataChange)="sessionData = $event"
+></app-monster-selection>
 
-  <!-- Monster Selection Component -->
-  <app-monster-selection
-    [(useSessionMode)]="useSessionMode"
-    [(selectedMonsters)]="selectedMonsters"
-    (sessionDataChange)="sessionData = $event"
-  ></app-monster-selection>
+<!-- Equipment Section Component -->
+<app-equipment-section
+  [(legsTier)]="legsTier"
+  [(bootsTier)]="bootsTier"
+  [(hitsPerHour)]="hitsPerHour"
+></app-equipment-section>
 
-  <!-- Equipment Section Component -->
-  <app-equipment-section
-    [(legsTier)]="legsTier"
-    [(bootsTier)]="bootsTier"
-    [(hitsPerHour)]="hitsPerHour"
-  ></app-equipment-section>
-
-  <!-- Builds Grid (Two-Column Layout) -->
-  <div class="builds-grid">
-    <!-- Critical Build Component -->
-    <div class="build-column critical-column">
-      <app-critical-build-section
-        [(criticalPhysicalPercent)]="criticalPhysicalPercent"
-        [(criticalFirePercent)]="criticalFirePercent"
-        [(criticalIcePercent)]="criticalIcePercent"
-        [(criticalEarthPercent)]="criticalEarthPercent"
-        [(criticalEnergyPercent)]="criticalEnergyPercent"
-        [(criticalHolyPercent)]="criticalHolyPercent"
-        [(criticalDeathPercent)]="criticalDeathPercent"
-        [(baseCritChance)]="baseCritChance"
-        [(criticalDamage)]="criticalDamage"
-      ></app-critical-build-section>
-    </div>
-
-    <!-- Pierce Build Component -->
-    <div class="build-column pierce-column">
-      <app-pierce-build-section
-        [(piercePhysicalPercent)]="piercePhysicalPercent"
-        [(pierceFirePercent)]="pierceFirePercent"
-        [(pierceIcePercent)]="pierceIcePercent"
-        [(pierceEarthPercent)]="pierceEarthPercent"
-        [(pierceEnergyPercent)]="pierceEnergyPercent"
-        [(pierceHolyPercent)]="pierceHolyPercent"
-        [(pierceDeathPercent)]="pierceDeathPercent"
-        [(pierces)]="pierces"
-        [(armorPenetration)]="armorPenetration"
-        [(pierceCritChance)]="pierceCritChance"
-        [(pierceCritDamage)]="pierceCritDamage"
-      ></app-pierce-build-section>
-    </div>
+<!-- Builds Grid (Two-Column Layout) -->
+<div class="builds-grid">
+  <!-- Critical Build Component -->
+  <div class="build-column critical-column">
+    <app-critical-build-section
+      [(criticalPhysicalPercent)]="criticalPhysicalPercent"
+      [(criticalFirePercent)]="criticalFirePercent"
+      [(criticalIcePercent)]="criticalIcePercent"
+      [(criticalEarthPercent)]="criticalEarthPercent"
+      [(criticalEnergyPercent)]="criticalEnergyPercent"
+      [(criticalHolyPercent)]="criticalHolyPercent"
+      [(criticalDeathPercent)]="criticalDeathPercent"
+      [(baseCritChance)]="baseCritChance"
+      [(criticalDamage)]="criticalDamage"
+    ></app-critical-build-section>
   </div>
 
-  <!-- Action Section -->
-  <div class="action-section">
-    <button
-      class="btn-calculate"
-      (click)="calculate()"
-      [disabled]="!canCalculate() || isCalculating"
-    >
-      <span *ngIf="!isCalculating">🎯 Calcular e Comparar</span>
-      <span *ngIf="isCalculating">⏳ Calculando...</span>
-    </button>
-
-    <div class="validation-hints" *ngIf="!canCalculate()">
-      <p *ngFor="let hint of getValidationHints()" class="validation-hint">
-        ⚠️ {{ hint }}
-      </p>
-    </div>
+  <!-- Pierce Build Component -->
+  <div class="build-column pierce-column">
+    <app-pierce-build-section
+      [(piercePhysicalPercent)]="piercePhysicalPercent"
+      [(pierceFirePercent)]="pierceFirePercent"
+      [(pierceIcePercent)]="pierceIcePercent"
+      [(pierceEarthPercent)]="pierceEarthPercent"
+      [(pierceEnergyPercent)]="pierceEnergyPercent"
+      [(pierceHolyPercent)]="pierceHolyPercent"
+      [(pierceDeathPercent)]="pierceDeathPercent"
+      [(pierces)]="pierces"
+      [(armorPenetration)]="armorPenetration"
+      [(pierceCritChance)]="pierceCritChance"
+      [(pierceCritDamage)]="pierceCritDamage"
+    ></app-pierce-build-section>
   </div>
-
-  <!-- Error Message -->
-  <div *ngIf="errorMessage" class="error-message">
-    {{ errorMessage }}
-  </div>
-
-  <!-- Results Display Component -->
-  <app-results-display
-    [results]="comparisonResult"
-    [useSessionMode]="useSessionMode"
-  ></app-results-display>
 </div>
+
+<!-- Action Section -->
+<div class="action-section">
+  <button
+    class="btn-calculate"
+    (click)="calculate()"
+    [disabled]="!canCalculate() || isCalculating"
+  >
+    <span *ngIf="!isCalculating">🎯 Calcular e Comparar</span>
+    <span *ngIf="isCalculating">⏳ Calculando...</span>
+  </button>
+
+  <div class="validation-hints" *ngIf="!canCalculate()">
+    <p *ngFor="let hint of getValidationHints()" class="validation-hint">
+      ⚠️ {{ hint }}
+    </p>
+  </div>
+</div>
+
+<!-- Error Message -->
+<div *ngIf="errorMessage" class="error-message">
+  {{ errorMessage }}
+</div>
+
+<!-- Results Display Component -->
+<app-results-display
+  [results]="comparisonResult"
+  [useSessionMode]="useSessionMode"
+></app-results-display>

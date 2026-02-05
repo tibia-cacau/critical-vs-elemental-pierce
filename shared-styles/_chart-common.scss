@@ -1,0 +1,153 @@
+@import "./variables";
+
+// ============================================
+// Chart Components Common Styles
+// ============================================
+
+// Base Container Mixin
+@mixin chart-container-base($max-width: 1200px) {
+  padding: 30px 20px;
+  max-width: $max-width;
+  margin: 0 auto;
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+}
+
+// Chart Title
+@mixin chart-title {
+  text-align: center;
+  color: $tibia-brown-dark;
+  margin-bottom: 20px;
+  margin-top: 0;
+  font-size: $font-size-xxl;
+}
+
+// Inputs Section (Grid Layout)
+@mixin inputs-section($columns: repeat(auto-fit, minmax(250px, 1fr))) {
+  background: $tibia-green-light;
+  padding: 20px;
+  border-radius: $border-radius;
+  margin-bottom: 20px;
+  backdrop-filter: $backdrop-blur;
+  display: grid;
+  grid-template-columns: $columns;
+  gap: 15px;
+}
+
+// Form Group (Label + Input)
+@mixin form-group {
+  label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: $tibia-brown-dark;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid $border-light;
+    border-radius: 4px;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: $success-green;
+    }
+  }
+}
+
+// Chart Wrapper
+@mixin chart-wrapper {
+  height: 400px;
+  margin-bottom: 20px;
+  background: $bg-white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+// Description Box
+@mixin description-box {
+  background: $bg-gray-lighter;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid $tibia-green;
+
+  p {
+    margin: 10px 0;
+    color: $gray-medium;
+  }
+
+  ul {
+    margin: 10px 0;
+    padding-left: 25px;
+
+    li {
+      margin: 5px 0;
+      color: $gray-medium;
+    }
+  }
+}
+
+// Input Group (for calculator compatibility)
+@mixin input-group {
+  background: $bg-gray-light;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+
+  & > div {
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: $gray-medium;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid $border-light;
+      border-radius: 4px;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+        border-color: $success-green;
+      }
+    }
+  }
+
+  // For single-item layout (backwards compatibility)
+  &:has(> label) {
+    display: block;
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: $gray-medium;
+    }
+
+    input {
+      width: 100%;
+      max-width: 300px;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid $border-light;
+      border-radius: 4px;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+        border-color: $success-green;
+      }
+    }
+  }
+}

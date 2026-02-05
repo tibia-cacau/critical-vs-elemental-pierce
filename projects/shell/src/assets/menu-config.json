@@ -68,5 +68,17 @@
 		"label": "Tarefas Semanais",
 		"icon": "📋",
 		"route": "/weekly-tasks"
+	},
+	{
+		"id": "about",
+		"label": "About & Credits",
+		"icon": "ℹ️",
+		"route": "/about"
+	},
+	{
+		"id": "contact",
+		"label": "Contact",
+		"icon": "📧",
+		"route": "/contact"
 	}
 ]

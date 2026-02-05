@@ -78,6 +78,70 @@
         width: 100%;
         padding: 8px;
         background: $bg-white;
+        border: 1px solid $border-light;
+        border-radius: 4px;
+        transition: border-color 0.15s ease;
+
+        &:focus {
+          outline: none;
+          border-color: $tibia-gold;
+        }
+      }
+
+      &.armor-pen-highlight {
+        border: 2px solid $warning-yellow;
+        border-radius: 6px;
+        padding: 8px;
+        background: rgba($warning-yellow, 0.05);
+
+        label {
+          color: darken($warning-yellow, 20%);
+          font-weight: 700;
+        }
+
+        input {
+          border-color: $warning-yellow;
+          background: $bg-white;
+
+          &:focus {
+            border-color: darken($warning-yellow, 10%);
+            box-shadow: 0 0 0 2px rgba($warning-yellow, 0.2);
+          }
+        }
+      }
+    }
+  }
+
+  .critical-hybrid-subsection {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba($tibia-gold, 0.3);
+
+    h4 {
+      margin-top: 0;
+    }
+
+    .hybrid-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 0;
+
+      label {
+        display: block;
+        color: $tibia-brown-dark;
+        margin-bottom: 5px;
+        font-weight: 600;
+        font-size: 0.9em;
+      }
+
+      input {
+        width: 100%;
+        padding: 8px;
+        background: $bg-white;
         color: $gray-dark;
         border: 2px solid $tibia-gold;
         border-radius: 4px;

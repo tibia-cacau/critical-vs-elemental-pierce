@@ -1,12 +1,19 @@
 import { RouterModule, Routes } from '@angular/router';
 
+import { AppComponent } from './app.component';
 import { CalculatorFormComponent } from './components/calculator-form/calculator-form.component';
 import { NgModule } from '@angular/core';
 
 const routes: Routes = [
   {
     path: '',
-    component: CalculatorFormComponent,
+    component: AppComponent,
+    children: [
+      {
+        path: '',
+        component: CalculatorFormComponent,
+      },
+    ],
   },
 ];
 

@@ -5,6 +5,7 @@
 // Cores Principais
 $tibia-gold: #d9a441; // Amarelo Cacau - cor principal, vibrante e terrosa, transmite energia e nobreza
 $tibia-green: #3e5c3a; // Verde Musgo - tom secundário, natural e sereno, remete à floresta e aos monges
+$tibia-green-light: #6b8b68; // Verde Musgo Claro - variação mais clara para destaques e fundos suaves
 $tibia-brown-dark: #4b2e05; // Marrom Cacau - base sólida e quente, dá profundidade e sensação de tradição
 $tibia-gold-light: #e8d7b1; // Bege Casca - cor neutra para fundos e áreas de leitura, mantém o equilíbrio visual
 $tibia-gray: #5e5e5e; // Cinza Rocha - para textos e elementos neutros, garantindo contraste e legibilidade
@@ -70,16 +71,17 @@ $recommendation-border: #4caf50;
 $recommendation-text: #2e7d32;
 
 // Background colors
-$bg-dark: rgba(0, 0, 0, 0.4);
-$bg-light: rgba(232, 215, 177, 0.95);
-$bg-green-light: rgba(62, 92, 58, 0.1);
-$bg-red-light: rgba(196, 30, 58, 0.1);
-$bg-gold-light: rgba(217, 164, 65, 0.15);
-$bg-gold-lighter: rgba(217, 164, 65, 0.08);
-$bg-gold-hover: rgba(217, 164, 65, 0.2);
-$bg-gold-medium: rgba(217, 164, 65, 0.3);
-$bg-beige-light: rgba(232, 215, 177, 0.1);
-$bg-beige-medium: rgba(232, 215, 177, 0.25);
+$bg-dark: rgba($tibia-brown-dark, 0.95);
+$bg-light: rgba(255, 255, 255, 0.98);
+$bg-tibia-gold: rgba(232, 215, 177, 0.95);
+$bg-green-light: rgba(44, 44, 86, 0.1);
+$bg-red-light: rgba(230, 28, 52, 0.1);
+$bg-gold-light: rgba(230, 28, 52, 0.15);
+$bg-gold-lighter: rgba(230, 28, 52, 0.08);
+$bg-gold-hover: rgba(230, 28, 52, 0.2);
+$bg-gold-medium: rgba(230, 28, 52, 0.3);
+$bg-beige-light: rgba(245, 245, 245, 0.5);
+$bg-beige-medium: rgba(245, 245, 245, 0.8);
 $bg-success-light: rgba(76, 175, 80, 0.2);
 $bg-error-light: rgba(244, 67, 54, 0.3);
 $bg-white-opaque: rgba(255, 255, 255, 0.95);

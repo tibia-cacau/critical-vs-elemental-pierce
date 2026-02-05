@@ -1,0 +1,10 @@
+<nav class="tabs">
+  <a
+    *ngFor="let tab of tabs"
+    [routerLink]="tab.route"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: tab.exact || false }"
+  >
+    <span class="tab-icon">{{ tab.icon }}</span> {{ tab.label }}
+  </a>
+</nav>

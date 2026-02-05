@@ -83,11 +83,11 @@
       <thead>
         <tr>
           <th>Monstro</th>
-          <th *ngIf="useSessionMode">Kills</th>
-          <th *ngIf="useSessionMode">Peso</th>
-          <th>Critical DPS</th>
-          <th>Pierce DPS</th>
-          <th>Diferença</th>
+          <th *ngIf="useSessionMode" class="center-header">Kills</th>
+          <th *ngIf="useSessionMode" class="center-header">Peso</th>
+          <th class="center-header">Critical DPS</th>
+          <th class="center-header">Pierce DPS</th>
+          <th class="center-header">Diferença</th>
           <th>Melhor</th>
         </tr>
       </thead>
@@ -105,9 +105,15 @@
           <td *ngIf="useSessionMode" class="weight-cell">
             {{ comparison.weightedContribution?.toFixed(1) }}%
           </td>
-          <td>{{ comparison.criticalBuildDamage.toFixed(2) }}</td>
-          <td>{{ comparison.pierceBuildDamage.toFixed(2) }}</td>
-          <td>{{ comparison.damagePercentageDifference.toFixed(2) }}%</td>
+          <td class="number-cell">
+            {{ comparison.criticalBuildDamage.toFixed(2) }}
+          </td>
+          <td class="number-cell">
+            {{ comparison.pierceBuildDamage.toFixed(2) }}
+          </td>
+          <td class="number-cell">
+            {{ comparison.damagePercentageDifference.toFixed(2) }}%
+          </td>
           <td>
             <span
               class="winner-badge"

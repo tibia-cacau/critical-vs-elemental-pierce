@@ -1,0 +1,9 @@
+<section [ngClass]="'tibia-section tibia-section--' + variant">
+  <h2 *ngIf="title" class="section-title">
+    <span *ngIf="icon" class="section-icon">{{ icon }}</span>
+    {{ title }}
+  </h2>
+  <div class="section-content">
+    <ng-content></ng-content>
+  </div>
+</section>

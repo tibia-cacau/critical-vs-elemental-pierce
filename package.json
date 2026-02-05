@@ -12,7 +12,9 @@
     "build:weekly": "ng build weekly-tasks --configuration production",
     "deploy:weekly": "ng build weekly-tasks --configuration production --base-href \"https://tibia-cacau.github.io/tibia-weekly-task/\" && npx angular-cli-ghpages --dir=dist/weekly-tasks --repo=https://github.com/tibia-cacau/tibia-weekly-task.git",
     "start:calculators": "ng serve calculators --port 4202",
-    "build:calculators": "ng build calculators --configuration production"
+    "build:calculators": "ng build calculators --configuration production",
+    "start:crit-vs-pierce": "ng serve critical-vs-elemental-pierce --port 4202",
+    "build:crit-vs-pierce": "ng build critical-vs-elemental-pierce --configuration production"
   },
   "private": true,
   "dependencies": {
